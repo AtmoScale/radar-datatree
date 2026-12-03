@@ -82,7 +82,9 @@ Icechunk
 rustytree
   Rust-backed xarray DataTree backend (`rustytree-xarray` on PyPI). Drop-in
   replacement for `engine="zarr"`, ~10× faster on Icechunk repos served
-  from S3. Used as `engine="rustytree"` in `xr.open_datatree(...)`.
+  from S3. Used as `engine="rustytree"` in `xr.open_datatree(...)`. With
+  `lazy_indexes=True` it skips reading the coordinate labels at open and reads
+  each one once, on first use.
 
 Zarr v3
   Cloud-optimized chunked-array storage spec. Variables are split into

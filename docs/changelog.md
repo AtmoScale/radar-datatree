@@ -24,6 +24,15 @@ that moved — rather than every internal edit.
   They previously rendered as three identical oversized headlines that wrapped awkwardly — the
   component had been designed for short numeric values like `60×` and did not survive being given
   phrases ([#57](https://github.com/AtmoScale/radar-datatree/pull/57)).
+- The tutorials now run on **rustytree-xarray 0.6, icechunk 2.4 and xarray 2026.12**. The Colab
+  bootstrap cell in Notebooks 1–4 installs those versions and now pins `xarray` explicitly. If you
+  already have a local environment, re-sync it (`uv sync`): icechunk and rustytree-xarray must share
+  an icechunk minor, and a mixed install fails at open time with `wrong msgpack marker`.
+- Every tutorial and the Quickstart now open the archive with **lazy indexes**
+  (`lazy_indexes=True`, new in rustytree-xarray 0.6). Opening is several times faster because the
+  coordinate labels (`vcp_time`, `azimuth`, `range`) are no longer read up front; each is read
+  once, the first time a `.sel()`, alignment or `concat` needs it, so the first selection on a
+  fresh tree takes a moment longer than later ones.
 
 ### Fixed
 
