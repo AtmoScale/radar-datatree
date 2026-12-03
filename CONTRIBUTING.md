@@ -14,12 +14,20 @@ Thanks for your interest in `radar-datatree` — the open-source on-ramp to the 
 ```bash
 git clone https://github.com/AtmoScale/radar-datatree.git
 cd radar-datatree
-uv sync                       # recommended; alternative: conda env create -f environment.yml
+uv sync                       # notebook stack plus lint, docs and pre-commit tooling
+uv run pre-commit install     # run the formatters on every commit
 uv run jupyter lab            # to edit notebooks
 uv run sphinx-build -b html docs _build/html   # to preview the docs site
 ```
 
-Python ≥ 3.12 required.
+Python ≥ 3.12 required. uv is the recommended setup and the one CI uses; every command in this guide runs through `uv run`. Conda (`conda env create -f environment.yml`) is supported for running the notebooks, but it does not install the lint and docs-build tools.
+
+## Changing dependencies
+
+`pyproject.toml` is the source of truth, and `uv.lock` is what CI tests. When you change a pin in `pyproject.toml`, mirror it in the same PR in:
+
+- **`environment.yml`** — the conda alternative. Neither CI nor Dependabot reads it, so nothing else will catch the drift. If conda-forge has not yet published a version that satisfies the new pin, keep the old floor with a comment saying why (packages conda-forge does not carry at all, like `rustytree-xarray`, go in its `pip:` block).
+- **The Colab bootstrap `%pip install` cell** of Notebooks 1–4, for the packages it installs.
 
 ## Pull request workflow
 

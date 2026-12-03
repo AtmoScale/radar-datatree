@@ -57,23 +57,23 @@ NEXRAD KLOT data on OSN:
 
 ### Environment Setup
 
-```bash
-# Conda (recommended)
-conda env create -f environment.yml
-conda activate radar-datatree
+uv is the repo's tool: CI, Dependabot and `uv.lock` all use it. Use it for all work on the repo,
+and run every command below through `uv run` (never bare `ruff`, `black`, `sphinx-build`,
+`jupyter` or `pre-commit`) so it uses the locked environment.
 
-# uv
+```bash
+# uv (recommended) — notebook stack plus the dev group (lint, docs build, pre-commit)
 uv sync
 
-# pip
-pip install -e ".[dev]"
+# Conda (supported alternative for readers) — notebook stack only, no lint/docs tooling
+conda env create -f environment.yml
+conda activate radar-datatree
 ```
 
 ### Running Notebooks
 
 ```bash
-cd notebooks
-jupyter lab
+uv run jupyter lab notebooks/
 ```
 
 ### Linting and Formatting
@@ -81,18 +81,18 @@ jupyter lab
 CI runs all three checks — they must all pass:
 
 ```bash
-ruff check .          # Linting (rules: E, W, F, I, B, UP; ignores E501; allows E402 in notebooks)
-ruff format .         # Ruff formatting
-black notebooks/      # Black formatting (notebooks directory)
-ruff check --fix .    # Auto-fix linting issues
+uv run ruff check .          # Linting (rules: E, W, F, I, B, UP; ignores E501; allows E402 in notebooks)
+uv run ruff format .         # Ruff formatting
+uv run black notebooks/      # Black formatting (notebooks directory)
+uv run ruff check --fix .    # Auto-fix linting issues
 ```
 
-Pre-commit hooks (`.pre-commit-config.yaml`) run trailing-whitespace, end-of-file-fixer, check-yaml, check-added-large-files (max 1000KB), black, and ruff on commit.
+Pre-commit hooks (`.pre-commit-config.yaml`, install once with `uv run pre-commit install`) run trailing-whitespace, end-of-file-fixer, check-yaml, check-added-large-files (max 1000KB), black, and ruff on commit.
 
 ### Building Documentation
 
 ```bash
-sphinx-build -b html docs _build/html
+uv run sphinx-build -b html docs _build/html
 ```
 
 Sphinx uses `myst_nb` in `cache` execution mode with a 600-second per-cell timeout (`nb_execution_timeout` in `docs/conf.py`). Notebooks are re-executed only when code changes.
@@ -110,6 +110,11 @@ All dependencies are now plain PyPI version ranges in `pyproject.toml` — the e
   `pyproject.toml`, so an unpinned `icechunk` there pulls the newest minor).
 - **xarray**: the Colab cell also carries an explicit `xarray` floor — keep it in step with
   `pyproject.toml`. `environment.yml` may lag on xarray until conda-forge publishes the release.
+- **environment.yml** (the conda alternative): neither CI nor Dependabot reads it, so it drifts
+  unless kept by hand. **Any pin changed in `pyproject.toml` must be mirrored in
+  `environment.yml` in the same PR** (and in the Colab cells, as above). A package conda-forge
+  does not publish (`rustytree-xarray`) goes in its `pip:` block; if conda-forge has not yet
+  published a version that satisfies a raised floor, keep the old floor with a comment saying why.
 - **uv**: resolves from PyPI only. Do not re-add `scientific-python-nightly-wheels` as an extra
   index: with `unsafe-best-match`, `uv.lock` pinned `icechunk` to a nightly-index URL that the index
   later purged, and every `uv sync` 404'd until the lock was regenerated.
@@ -190,7 +195,7 @@ Recurring inline helpers, by notebook:
 GitHub Actions workflow (`.github/workflows/render-notebooks.yml`):
 - Triggers on push/PR to `main` when notebooks/, docs/, images/, or workflow files change
 - Runs linting (ruff check, ruff format --check, black --check) before building
-- Builds documentation with Sphinx (`sphinx-build -b html docs _build/html`)
+- Builds documentation with Sphinx (`uv run sphinx-build -b html docs _build/html`)
 - Deploys to GitHub Pages (main branch only)
 - Uses uv with Python 3.12 and caches .venv
 - 15-minute job timeout

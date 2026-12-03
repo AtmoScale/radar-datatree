@@ -33,6 +33,10 @@ that moved — rather than every internal edit.
   coordinate labels (`vcp_time`, `azimuth`, `range`) are no longer read up front; each is read
   once, the first time a `.sel()`, alignment or `concat` needs it, so the first selection on a
   fresh tree takes a moment longer than later ones.
+- The conda environment (`environment.yml`) now installs `cartopy`, `boto3` and `jupyter`, matching
+  `pyproject.toml`. Before, a conda install stopped at `import cartopy` in Notebook 4. uv remains
+  the recommended install; conda is a supported alternative that resolves fresh rather than from
+  the lockfile, and it still pins `xarray>=2026.9.0` until conda-forge publishes 2026.12.
 
 ### Fixed
 
