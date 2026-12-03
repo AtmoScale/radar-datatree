@@ -14,7 +14,12 @@ storage = icechunk.s3_storage(
 )
 session = icechunk.Repository.open(storage).readonly_session("main")
 
-dt = xr.open_datatree(session.store, engine="rustytree", chunks=None)
+dt = xr.open_datatree(
+    session.store,
+    engine="rustytree",
+    chunks=None,
+    lazy_indexes=True,
+)
 print(sorted(dt.children))  # → ['VCP-12', 'VCP-212', 'VCP-34', ...]
 ```
 
@@ -33,4 +38,6 @@ The same archives are also catalogued in [Arraylake](https://docs.earthmover.io/
 
 ```{note}
 `engine="rustytree"` is a Rust-backed `xarray.DataTree` backend (`rustytree-xarray` on PyPI) recommended for radar-datatree archives. Drop-in replacement for `engine="zarr"`, ~10× faster on icechunk repos served from object storage.
+
+`lazy_indexes=True` leaves the coordinate labels (`vcp_time`, `azimuth`, `range`) unread at open: each is read once, the first time something needs it (`.sel`, alignment, `concat`, `.values`), which makes the open several times faster again.
 ```
