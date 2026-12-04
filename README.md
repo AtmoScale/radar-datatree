@@ -66,7 +66,7 @@ cd radar-datatree
 uv sync
 ```
 
-Recommended: [uv](https://docs.astral.sh/uv/). Conda alternative: `conda env create -f environment.yml`.
+[uv](https://docs.astral.sh/uv/) is recommended; launch the notebooks with `uv run jupyter lab notebooks/`. Conda is supported as an alternative: `conda env create -f environment.yml`.
 
 ## Citation
 

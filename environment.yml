@@ -1,3 +1,5 @@
+# Conda alternative to `uv sync` (uv is recommended). pyproject.toml is the source of
+# truth: mirror every pin changed there in this file, in the same PR (see CONTRIBUTING.md).
 name: radar-datatree
 channels:
   - conda-forge
@@ -5,6 +7,7 @@ channels:
 dependencies:
   - python>=3.12
   - fsspec
+  - jupyter>=1.1.1
   - jupyterlab
   - notebook
   - ipykernel
@@ -16,17 +19,20 @@ dependencies:
   - datashader
   - zarr>=3.1.2
   - s3fs>=2025.5.1
+  - boto3>=1.41.5
+  # pyproject.toml requires >=2026.12.0; conda-forge's newest is 2026.9.0. Raise when it lands.
   - xarray>=2026.9.0
   - xradar>=0.12.0
   - pandas
   - numpy<2.6
   - matplotlib
   - cmweather
+  - cartopy>=0.25.0
   - geopandas>=1.0.0
   - pyproj>=3.6.0
   - pip
   - pip:
       - icechunk>=2.4.1,<2.5
       - rustytree-xarray>=0.6.0
-      - sphinx-design>=0.6.1
+      - sphinx-design>=0.8.0
       - sphinx-copybutton>=0.5.1

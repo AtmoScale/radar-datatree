@@ -9,11 +9,11 @@ Get **radar-datatree** running locally in two minutes.
 
 ## Install
 
-We strongly recommend [**uv**](https://docs.astral.sh/uv/) — a fast Python package manager — but conda works too.
+We recommend [**uv**](https://docs.astral.sh/uv/), a fast Python package manager: it installs the exact versions the tutorials are tested against, from the repo's lockfile. Conda is supported as an alternative; it resolves `environment.yml` fresh, so a few versions can differ from the tested set.
 
 `````{tab-set}
 
-````{tab-item} uv
+````{tab-item} uv (recommended)
 ```bash
 git clone https://github.com/AtmoScale/radar-datatree.git
 cd radar-datatree
