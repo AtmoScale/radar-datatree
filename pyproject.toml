@@ -47,7 +47,6 @@ dependencies = [
     "geopandas>=1.0.0",
     "pyproj>=3.6.0",
     "jupyter>=1.1.1",
-    "lab>=8.8",
     "boto3>=1.41.5",
 ]
 
