@@ -193,12 +193,12 @@ Recurring inline helpers, by notebook:
 ## CI/CD
 
 GitHub Actions workflow (`.github/workflows/render-notebooks.yml`):
-- Triggers on push/PR to `main` when notebooks/, docs/, images/, or workflow files change
+- Triggers on push/PR to `main` when notebooks/, docs/, images/, assets/, `pyproject.toml`, `uv.lock`, or the workflow file change, plus a weekly scheduled cold-cache run
 - Runs linting (ruff check, ruff format --check, black --check) before building
 - Builds documentation with Sphinx (`uv run sphinx-build -b html docs _build/html`)
 - Deploys to GitHub Pages (main branch only)
 - Uses uv with Python 3.12 and caches .venv
-- 15-minute job timeout
+- 25-minute job timeout
 
 There is no formal test suite — notebook execution via Sphinx serves as integration testing.
 
