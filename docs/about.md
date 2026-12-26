@@ -19,6 +19,13 @@
 Visit AtmoScale →
 ```
 
+### Learn more on atmoscale.ai
+
+- [Radar DataTree](https://atmoscale.ai/radar-datatree.html): the data model explained without code.
+- [NEXRAD ARCO](https://atmoscale.ai/data.html): the open dataset that these tutorials read.
+- [What is NEXRAD?](https://atmoscale.ai/what-is-nexrad.html): the radar network behind the data, with a live viewer.
+- [Radar archive modernization](https://atmoscale.ai/radar-archive-modernization.html): the same approach for an institution's own archive.
+
 ## Technology Stack
 
 ```{dropdown} Built on proven open-source technologies
