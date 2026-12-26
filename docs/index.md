@@ -105,6 +105,8 @@ Instead of downloading and parsing thousands of binary files, you get direct acc
 
 The design and its benchmarks are described in *Ladino-Rincón et al.* (2026), *Radar DataTree: A Cloud-Native AI-Ready Data Model for Accessible, Time-Aware Weather Radar Datasets*, submitted to *IEEE Transactions on Big Data*. [Notebook 3](3.QVP-Workflow-Comparison) and [Notebook 4](4.QPE-Scaling-Benchmark) reproduce its two case studies — see [About](about.md) for the full citation.
 
+On the AtmoScale website: [Radar DataTree in plain language](https://atmoscale.ai/radar-datatree.html), the [NEXRAD ARCO dataset](https://atmoscale.ai/data.html), and a [live NEXRAD viewer](https://atmoscale.ai/live/) that runs in your browser.
+
 ```{toctree}
 :hidden:
 :maxdepth: 1

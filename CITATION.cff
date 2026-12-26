@@ -6,7 +6,7 @@ authors:
   - family-names: Ladino-Rincón
     given-names: Alfonso
     email: alfonso8@illinois.edu
-    affiliation: "University of Illinois Urbana-Champaign; AtmoScale"
+    affiliation: "University of Illinois Urbana-Champaign"
     orcid: "https://orcid.org/0000-0001-8081-7827"
   - family-names: Nesbitt
     given-names: Stephen W.
@@ -33,7 +33,7 @@ preferred-citation:
   authors:
     - family-names: Ladino-Rincón
       given-names: Alfonso
-      affiliation: "University of Illinois Urbana-Champaign; AtmoScale"
+      affiliation: "University of Illinois Urbana-Champaign"
     - family-names: Nesbitt
       given-names: Stephen W.
       affiliation: "University of Illinois Urbana-Champaign"
