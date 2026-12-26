@@ -14,6 +14,12 @@ that moved — rather than every internal edit.
 
 ## Unreleased
 
+### Fixed
+
+- The README and Notebooks 1 and 3 now say that the **KVNX archive is on the Open Storage Network**
+  (`https://umn1.osn.mghpcc.org`), not AWS. The README listed it on AWS, and Notebook 1 suggested
+  swapping only the prefix, which fails because the AWS bucket has no KVNX data.
+
 ### Changed
 
 - The homepage hero now leads with what the project does — *"Query decades of weather radar

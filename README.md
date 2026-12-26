@@ -43,7 +43,7 @@ Reproducing a published radar figure used to mean downloading hours of NEXRAD Le
 | [**3. QVP workflow comparison**](https://atmoscale.github.io/radar-datatree/3.QVP-Workflow-Comparison.html) | **Paper reproduction.** Reproduce Ryzhkov et al. (2016); benchmark ARCO vs file-based access. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/3.QVP-Workflow-Comparison.ipynb) |
 | [**4. QPE scaling benchmark**](https://atmoscale.github.io/radar-datatree/4.QPE-Scaling-Benchmark.html) | Marshall–Palmer rainfall accumulation, 1 day live + 7d/30d/6mo cluster-recommended templates. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/4.QPE-Scaling-Benchmark.ipynb) |
 
-**Available archives:** `nexrad-arco/KLOT` (Chicago) and `nexrad-arco/KVNX` (Vance AFB, OK) on AWS `us-east-1`. More NEXRAD radars are published to the same bucket as they're processed.
+**Available archives:** `nexrad-arco/KLOT` (Chicago) on AWS `us-east-1`, and `nexrad-arco/KVNX` (Vance AFB, OK, April–September 2011) on the Open Storage Network (OSN). The two buckets share a name but not a host: to open KVNX, pass `endpoint_url="https://umn1.osn.mghpcc.org"` and `force_path_style=True` to `icechunk.s3_storage`, as Notebooks 3 and 4 do.
 
 ## Reproducing the paper
 
@@ -52,7 +52,7 @@ Reproducing a published radar figure used to mean downloading hours of NEXRAD Le
 | Path | What it does | Wall-clock (laptop) |
 |---|---|---|
 | **Traditional** | Downloads ~55 NEXRAD Level II files, decodes, concatenates | ~6 min |
-| **ARCO streaming** | `engine="rustytree"` over `s3://nexrad-arco/KVNX` | ~10 s |
+| **ARCO streaming** | `engine="rustytree"` over `s3://nexrad-arco/KVNX` on OSN | ~10 s |
 
 The paper reports 6.5 s ARCO / 308 s file-based on EC2 `m5.xlarge` — laptop numbers come in roughly the same shape.
 
