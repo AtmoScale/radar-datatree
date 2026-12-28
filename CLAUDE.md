@@ -16,12 +16,7 @@ Plans for non-trivial work live in `.plan_out/<kebab-case-name>.md` at the repo 
 
 1. **Implement** all refactor code for the phase end-to-end. Do not interleave phases.
 2. **Smoke test** — run the smallest realistic check that the change works (notebook executes, import resolves, helper returns expected shape, etc.).
-3. **Audit** with these slash commands, in this order, addressing findings before moving on:
-   - `/simplify`
-   - `/xarray`
-   - `/python-design-patterns`
-   - `/python-code-review`
-   - `/python-testing-patterns`
+3. **Check** — the linters and the docs build pass (see *Common Commands*). See *Reviews* for the few changes that also get a review.
 4. **Ask for explicit approval** before committing — never `git commit`/`push`/`gh pr create` autonomously.
 5. **On approval**: commit, push, open the PR, then update the plan file by checking off the completed phase's items.
 6. **Wait for the PR to merge** before starting the next phase. One PR per phase, not one mega-PR per plan.
@@ -212,6 +207,10 @@ The `main` branch has protection rules enabled:
 - **Force pushes and branch deletion blocked**
 
 All changes must go through a feature branch and PR workflow.
+
+## Reviews
+
+Most pull requests here get no separate code review: they are tutorials and documentation, and CI runs every notebook. One short review, once, before the merge, is for a change to the code that computes a number or a figure (rain depth, QVP, the timing comparison) or to the publishing workflow (`.github/workflows/`). Fix only real problems, in the same pull request: no style remarks, no second round, no follow-up issue. Then add a line to the description, for example `Reviewed once: no problems.`
 
 ## Reference Paper
 
