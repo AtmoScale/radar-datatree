@@ -19,6 +19,8 @@ that moved — rather than every internal edit.
 - **Documentation for Radar DataTree V2.** The site is now in five parts: *Get started*, *Guides*,
   *How it works*, *Reference* and *More*. The guides are short recipes that run against the public
   V2 dataset of KLOT each time the site is built.
+- [Stream the data, share the code](guides/stream-and-share.md): how to share a repeatable result
+  without copying data.
 - [From V1 to V2](concepts/v1-to-v2.md) says which dataset to use and what to change in your code.
 
 ### Fixed

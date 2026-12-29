@@ -54,7 +54,7 @@ Install the packages, open the dataset and plot a storm. It takes about five min
 :link: guides/index
 :link-type: doc
 
-Short recipes: find scans, choose the right sweep, follow a storm in time, save a piece of the data.
+Short recipes: find scans, choose the right sweep, follow a storm in time, share a result that others can repeat.
 ```
 
 ```{grid-item-card} I want to know how it works
@@ -69,7 +69,7 @@ Why the data is a tree, how it is stored, and a full reference of every variable
 
 Weather radars save one file for each scan of the sky, every few minutes, for years. The files are public, but to study a storm you first have to find them, download them and decode them one by one.
 
-**Radar DataTree** does that work once. It arranges all the scans of a radar in one tree, ordered by time, that you open with [xarray](https://docs.xarray.dev/). It is open source, and reading the data needs no account.
+**Radar DataTree** does that work once. It arranges all the scans of a radar in one tree, ordered by time, that you open with [xarray](https://docs.xarray.dev/). You stream it, as you stream a film: everyone reads the same dataset, and nobody needs a copy. It is open source, and reading the data needs no account.
 
 | | |
 |---|---|
@@ -97,7 +97,7 @@ guides/moments
 guides/low-level-series
 guides/extra-cuts
 guides/missing-data
-guides/save-a-subset
+guides/stream-and-share
 guides/performance
 ```
 

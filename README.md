@@ -30,7 +30,7 @@ Reproducing a published radar figure used to mean downloading hours of NEXRAD Le
 | If you want to… | Start here |
 |---|---|
 | **Plot your first scan** | The [quickstart](https://atmoscale.github.io/radar-datatree/quickstart.html) opens 15 years of data and plots a storm in five minutes. New to radar? Read [radar basics](https://atmoscale.github.io/radar-datatree/radar-basics.html). |
-| **Answer a question** | The [guides](https://atmoscale.github.io/radar-datatree/guides/index.html) are short recipes: find scans, follow a storm in time, save a piece of the data. |
+| **Answer a question** | The [guides](https://atmoscale.github.io/radar-datatree/guides/index.html) are short recipes: find scans, follow a storm in time, share a result that others can repeat. |
 | **Understand the data model** | [How it works](https://atmoscale.github.io/radar-datatree/concepts/data-model.html), and a [reference](https://atmoscale.github.io/radar-datatree/reference/tree.html) of every group, variable and code. |
 | **Reproduce paper results** | [Notebook 3](https://atmoscale.github.io/radar-datatree/3.QVP-Workflow-Comparison.html) reproduces Ryzhkov et al. (2016), and [Notebook 4](https://atmoscale.github.io/radar-datatree/4.QPE-Scaling-Benchmark.html) computes rainfall. |
 | **Move from V1 to V2** | [What changed](https://atmoscale.github.io/radar-datatree/concepts/v1-to-v2.html). |

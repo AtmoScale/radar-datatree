@@ -44,6 +44,6 @@ storage = icechunk.s3_storage(
 
 ## Source and terms
 
-The data comes from [NOAA NEXRAD Level II](https://registry.opendata.aws/noaa-nexrad/), which is open to the public. NOAA asks for attribution, and does not endorse this copy. The dataset is on the [AWS Open Data Registry](https://registry.opendata.aws/nexrad-arco/).
+The data comes from [NOAA NEXRAD Level II](https://registry.opendata.aws/noaa-nexrad/), which is open to the public. NOAA asks for attribution, and does not endorse this dataset. The dataset is on the [AWS Open Data Registry](https://registry.opendata.aws/nexrad-arco/).
 
 Do you need another radar? [Open an issue](https://github.com/AtmoScale/radar-datatree/issues).

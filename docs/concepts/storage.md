@@ -48,18 +48,7 @@ This is why a view needs an extra permission when you open the dataset: Icechunk
 
 Every change is a commit, and a reader always sees one complete version. New data cannot change what you are reading halfway.
 
-To make a study repeatable, note the version you used:
-
-```python
-repo = icechunk.Repository.open(storage)
-session = repo.readonly_session("main")
-print(session.snapshot_id)
-
-# later
-session = repo.readonly_session(snapshot_id="…")
-```
-
-Old versions are not kept forever, so also save the data of a published result.
+This is what makes a study repeatable without copying data: you name the version that you read, and others open the same one. {doc}`/guides/stream-and-share` shows how.
 
 (how-big-is-the-dataset)=
 ## How big is it?

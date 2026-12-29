@@ -48,8 +48,6 @@ dependencies = [
     "pyproj>=3.6.0",
     "jupyter>=1.1.1",
     "boto3>=1.41.5",
-    # Writes the NetCDF file in docs/guides/save-a-subset.md
-    "h5netcdf>=1.6",
 ]
 
 [project.optional-dependencies]
