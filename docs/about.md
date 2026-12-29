@@ -35,7 +35,7 @@ This project covers public data and what you can do with it on your own. If you 
 
 ## Follow AtmoScale
 
-[LinkedIn](https://www.linkedin.com/company/atmoscale/) · [Instagram](https://www.instagram.com/atmoscale.ai/) · [TikTok](https://www.tiktok.com/@atmoscaleai) · [GitHub](https://github.com/AtmoScale)
+[LinkedIn](https://www.linkedin.com/company/atmoscale/) · [Instagram](https://www.instagram.com/atmoscale.ai/) · [TikTok](https://www.tiktok.com/@atmoscaleai) · [YouTube](https://www.youtube.com/channel/UCQZTm9eSWfevyDNutcwe3VA) · [Facebook](https://www.facebook.com/1379508258583376) · [GitHub](https://github.com/AtmoScale)
 
 ## Built on
 

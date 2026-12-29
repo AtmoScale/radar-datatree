@@ -105,6 +105,16 @@ html_theme_options = {
                     "https://www.instagram.com/atmoscale.ai/",
                 ),
                 ("TikTok", "fa-tiktok", "https://www.tiktok.com/@atmoscaleai"),
+                (
+                    "YouTube",
+                    "fa-youtube",
+                    "https://www.youtube.com/channel/UCQZTm9eSWfevyDNutcwe3VA",
+                ),
+                (
+                    "Facebook",
+                    "fa-facebook",
+                    "https://www.facebook.com/1379508258583376",
+                ),
                 ("GitHub", "fa-github", "https://github.com/AtmoScale"),
             )
         )
