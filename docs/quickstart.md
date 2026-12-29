@@ -95,17 +95,16 @@ For a time series near the ground, do not collect the lowest sweep of each patte
 
 ```{code-cell} python
 view = radar["views/sweep_0"].to_dataset(inherit="all_coords")
-period = view["DBZH"].sel(scan_time=slice("2020-08-10T18:00", "2020-08-10T22:30"))
-west = period.sel(azimuth=270, method="nearest").sel(range=slice(0, 250_000))
+place = view["DBZH"].sel(azimuth=270, range=100_000, method="nearest")  # 100 km to the west
+storm = place.sel(scan_time=slice("2020-08-10T18:00", "2020-08-10T22:30"))
 
-fig, ax = plt.subplots(figsize=(8, 4))
-west.plot(x="scan_time", y="range", cmap="ChaseSpectral", vmin=-10, vmax=70, ax=ax)
-ax.set(title="Looking west from the radar", xlabel="UTC", ylabel="km from the radar")
-ax.yaxis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
+fig, ax = plt.subplots(figsize=(8, 3.5))
+storm.plot(x="scan_time", marker="o", ms=4, color="#0A7FB0", ax=ax)
+ax.set(title="100 km west of the radar", xlabel="UTC", ylabel="Reflectivity [dBZ]")
 plt.show()
 ```
 
-You can see the storm come in from 250 km away, and pass over the radar just before 21:00.
+Each dot is one scan. The storm arrives at about 19:35, with the strongest echoes in its first 15 minutes, and it is gone by 21:35. Where there is no dot, the radar saw no echo.
 
 The time axis here is `scan_time`, the start of **each scan**, and not `vcp_time`, the start of the volume. In severe weather one volume has several low scans, and each needs its own time. {doc}`concepts/virtual-references` explains it, and how this works without a second copy of the data.
 

@@ -185,7 +185,7 @@ Views do not make one scan faster to read. They remove the work before it, and t
 
 ## What it looks like in use
 
-With one time axis, xarray does the rest. This is every low scan of the derecho of August 2020 along one direction, toward the west:
+With one time axis, xarray does the rest. Take the derecho of August 2020, and look only along the line that goes from the radar to the west:
 
 ```{code-cell} python
 storm = view["DBZH"].sel(scan_time=slice("2020-08-10T18:00", "2020-08-10T22:30"))
@@ -203,17 +203,45 @@ mystnb:
 
 import cmweather  # noqa: F401
 
-fig, ax = plt.subplots(figsize=(9, 4.2))
-west.plot(x="scan_time", y="range", cmap="ChaseSpectral", vmin=-10, vmax=70, ax=ax,
-          cbar_kwargs={"label": "Reflectivity [dBZ]"})
-ax.yaxis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
-ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
-ax.tick_params(axis="x", rotation=0)
-ax.set(xlabel="10 August 2020, UTC", ylabel="km west of the radar", title="Every scan at 0.5°, toward the west")
+colors = {"cmap": "ChaseSpectral", "vmin": -10, "vmax": 70, "add_colorbar": False}
+km = lambda metres, _: f"{metres / 1000:g}"
+moments = ["2020-08-10T18:40", "2020-08-10T19:30", "2020-08-10T20:20"]
+
+fig = plt.figure(figsize=(9, 7.6), layout="constrained")
+grid = fig.add_gridspec(2, 3, height_ratios=[1, 1.35])
+maps = [fig.add_subplot(grid[0, k]) for k in range(3)]
+below = fig.add_subplot(grid[1, :])
+image = west.plot(x="scan_time", y="range", ax=below, **colors)
+
+for number, (ax, moment) in enumerate(zip(maps, moments, strict=True), start=1):
+    scan = storm.sel(scan_time=moment, method="nearest").to_dataset().xradar.georeference()
+    scan["DBZH"].plot(x="x", y="y", ax=ax, **colors)
+    ax.plot([-250_000, 0], [0, 0], color="black", lw=2)
+    ax.plot(0, 0, "o", color="black", ms=7)
+    time = scan["scan_time"].values
+    ax.set(xlim=(-260_000, 100_000), ylim=(-180_000, 180_000), aspect="equal",
+           title=f"{number}.  {pd.Timestamp(time):%H:%M}", xlabel="km from the radar", ylabel="")
+    ax.xaxis.set_major_formatter(km)
+    ax.yaxis.set_major_formatter(km)
+    below.axvline(time, color="black", lw=1.5)
+    below.text(time, 253_000, number, ha="center", va="bottom", weight="bold")
+
+box = {"facecolor": "white", "edgecolor": "none", "alpha": 0.9}
+below.text(np.datetime64("2020-08-10T18:06"), 135_000, "the storm comes closer", bbox=box)
+below.annotate("it reaches the radar", (np.datetime64("2020-08-10T20:46"), 3_000), ha="center",
+               xytext=(np.datetime64("2020-08-10T21:20"), 30_000), bbox=box, arrowprops={"arrowstyle": "->", "lw": 1.5})
+below.yaxis.set_major_formatter(km)
+below.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
+below.tick_params(axis="x", rotation=0)
+below.set(xlabel="10 August 2020, UTC", ylabel="km from the radar, on the black line", ylim=(0, 250_000))
+below.set_title("The black line of every scan, side by side", pad=20)
+fig.colorbar(image, ax=[*maps, below], label="Reflectivity [dBZ]", shrink=0.6, aspect=30)
 plt.show()
 ```
 
-The front of the storm is the red edge. It covers the last 250 km in a little more than two and a half hours, about 95 km/h. From 20:15 the steps are finer, because SAILS adds scans when the storm is close.
+**How to read it.** The maps show three scans. The dot is the radar, and the black line goes 250 km to the west. The image below keeps only that line: **each column is the black line of one scan**, with the radar at the bottom and the far end at the top. The columns are in order of time, and 1, 2 and 3 are the three maps.
+
+The red band goes down because the storm comes closer in each scan. It covers the last 250 km in a little more than two and a half hours, about 95 km/h, and arrives at the radar at about 20:45. From 20:15 the columns are narrower, because SAILS adds scans. The blue dots near the radar, before the storm, are weak echoes and not rain.
 
 ## Which view to use
 

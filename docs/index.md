@@ -75,13 +75,13 @@ low["DBZH"].sel(scan_time=slice("2020-08-10T18:00", "2020-08-10T22:30"))
 ```
 
 ```{image} /_static/figures/lowest-sweep.png
-:alt: Reflectivity along one direction against time. A storm comes in from 250 km away and passes over the radar
+:alt: Three radar maps of a storm that comes toward the radar, and below them one line of every scan placed side by side in order of time
 :width: 100%
 :target: concepts/virtual-references.html
 ```
 
 {.rdt-caption}
-Every scan at 0.5° toward the west during the derecho of August 2020. The time is `scan_time`, the start of each scan: [why not `vcp_time`?](#why-scan-time)
+The derecho of August 2020. Above, three scans, with a black line from the radar to the west. Below, that line in all 120 scans, side by side: the red band goes down because the storm comes closer. The time is `scan_time`, the start of each scan: [why not `vcp_time`?](#why-scan-time)
 
 ```{button-ref} concepts/virtual-references
 :ref-type: doc
