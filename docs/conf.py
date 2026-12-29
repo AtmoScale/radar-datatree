@@ -108,12 +108,12 @@ html_theme_options = {
                 (
                     "YouTube",
                     "fa-youtube",
-                    "https://www.youtube.com/channel/UCQZTm9eSWfevyDNutcwe3VA",
+                    "https://www.youtube.com/@atmoscaleai",
                 ),
                 (
                     "Facebook",
                     "fa-facebook",
-                    "https://www.facebook.com/1379508258583376",
+                    "https://www.facebook.com/profile.php?id=61595090977076",
                 ),
                 ("GitHub", "fa-github", "https://github.com/AtmoScale"),
             )
