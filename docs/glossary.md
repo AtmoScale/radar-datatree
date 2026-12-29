@@ -136,7 +136,11 @@ Shard
 
 View
   A second order of data that is already in the dataset, made of references and
-  not of copies.
+  not of copies. See {doc}`concepts/virtual-references`.
+
+Virtual reference
+  The address of a piece of data that is stored in another place. Reading it gives
+  the original bytes.
 
 Zarr v3
   Cloud-optimized chunked-array storage spec. Variables are split into

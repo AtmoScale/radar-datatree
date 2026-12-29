@@ -26,6 +26,8 @@ that moved — rather than every internal edit.
 - [What the numbers mean](concepts/measurements.md): the equations, limits and sources of each variable.
 - More figures made from the data: scan patterns over 15 years, one volume sweep by sweep, a map of
   missing data, and diagrams of the tree, the storage and the views.
+- [Virtual references](concepts/virtual-references.md): why the lowest sweep has its own time series,
+  and why its time axis is `scan_time`. The home page and the quickstart now start readers there.
 - [Use the extra sweeps](guides/extra-cuts.md) shows SAILS and MRLE repeats as maps, and
   [Understand missing data](guides/missing-data.md) explains AVSET with a figure.
 - [From V1 to V2](concepts/v1-to-v2.md) says which dataset to use and what to change in your code.

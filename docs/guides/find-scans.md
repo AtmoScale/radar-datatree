@@ -40,6 +40,10 @@ radar = xr.open_datatree(
 )
 ```
 
+```{tip}
+Do you only need the lowest sweep? Then you do not have to look in every pattern. Use the [view](low-level-series.md), which has all of them in order of time.
+```
+
 ## By date, in every pattern
 
 The radar changes pattern with the weather, so look in all of them:

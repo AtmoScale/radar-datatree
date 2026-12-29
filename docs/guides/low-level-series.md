@@ -62,7 +62,7 @@ print(str(view.scan_time.values[0])[:10], "to", str(view.scan_time.values[-1])[:
 ```
 
 ```{important}
-In a view the time axis is `scan_time`, the start of **each scan**. In a pattern it is `vcp_time`, the start of the volume. Always select in a view with `scan_time`.
+In a view the time axis is `scan_time`, the start of **each scan**. In a pattern it is `vcp_time`, the start of the volume. Always select in a view with `scan_time`. {ref}`Why? <why-scan-time>`
 ```
 
 ## Reflectivity over one point
@@ -123,5 +123,5 @@ print("highest angle ", round(float(volume["top_elevation"]), 1), "degrees")
 
 ## Go deeper
 
-- How a view holds data without copying it: {doc}`/concepts/storage`
+- Why views exist, and how they work without a copy: {doc}`/concepts/virtual-references`
 - What the extra scans are: {doc}`extra-cuts`

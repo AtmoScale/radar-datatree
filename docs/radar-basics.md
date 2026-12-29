@@ -90,6 +90,8 @@ So `sweep_0` and `sweep_1` are both at 0.5°. Take reflectivity from the first a
 
 In severe weather, waiting five minutes for the next low sweep is too long. The radar can then go back down in the middle of a volume. This is called **SAILS** or **MRLE**, and those extra sweeps have their own place in the tree: {doc}`guides/extra-cuts`.
 
+For a time series of the lowest sweep, with the extra ones included, use a view: {doc}`concepts/virtual-references`.
+
 ## Time
 
 All times are in **UTC**. Chicago is 6 hours behind in winter and 5 in summer.

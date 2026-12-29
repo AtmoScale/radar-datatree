@@ -65,6 +65,38 @@ Why the data is a tree, how it is stored, and a full reference of every variable
 ```
 ````
 
+## Do you only need the lowest sweep?
+
+Many studies of rain and wind near the ground do. You do not have to look for it in each scan pattern: **every low scan since 2011 is ready, in order of time, in one place.** It uses *virtual references*, so there is no second copy of the data. [Connect](quickstart.md) first, then:
+
+```python
+low = radar["views/sweep_0"].to_dataset(inherit="all_coords")
+low["DBZH"].sel(scan_time=slice("2020-08-10T18:00", "2020-08-10T22:30"))
+```
+
+```{image} /_static/figures/lowest-sweep.png
+:alt: Reflectivity along one direction against time. A storm comes in from 250 km away and passes over the radar
+:width: 100%
+:target: concepts/virtual-references.html
+```
+
+{.rdt-caption}
+Every scan at 0.5° toward the west during the derecho of August 2020. The time is `scan_time`, the start of each scan: [why not `vcp_time`?](#why-scan-time)
+
+```{button-ref} concepts/virtual-references
+:ref-type: doc
+:color: primary
+
+Virtual references
+```
+```{button-ref} guides/low-level-series
+:ref-type: doc
+:color: primary
+:outline:
+
+Follow a place in time
+```
+
 ## See what it does
 
 ````{grid} 1 1 3 3
@@ -147,6 +179,7 @@ guides/performance
 
 concepts/data-model
 concepts/measurements
+concepts/virtual-references
 concepts/storage
 concepts/v1-to-v2
 ```

@@ -26,7 +26,12 @@ storage = icechunk.s3_storage(
     region="us-east-1",
     anonymous=True,  # public data, no account needed
 )
-session = icechunk.Repository.open(storage).readonly_session("main")
+# Lets the ready-made time series of step 4 point to data in the same dataset
+access = icechunk.containers_credentials(
+    {"s3://nexrad-arco/v2/materialized/KLOT/": icechunk.s3_anonymous_credentials()}
+)
+repo = icechunk.Repository.open(storage, authorize_virtual_chunk_access=access)
+session = repo.readonly_session("main")
 radar = xr.open_datatree(
     session.store, engine="rustytree", chunks=None, lazy_indexes=True
 )
@@ -83,6 +88,26 @@ plt.show()
 The radar is at the center. The red and orange arc to the west is the front of the storm, about to reach it.
 
 That is all: you read one scan out of more than a million, and no file was saved.
+
+## 4. Follow the lowest sweep in time
+
+For a time series near the ground, do not collect the lowest sweep of each pattern. It is ready for you in `views/sweep_0`: **every low scan since 2011, in order of time.**
+
+```{code-cell} python
+view = radar["views/sweep_0"].to_dataset(inherit="all_coords")
+period = view["DBZH"].sel(scan_time=slice("2020-08-10T18:00", "2020-08-10T22:30"))
+west = period.sel(azimuth=270, method="nearest").sel(range=slice(0, 250_000))
+
+fig, ax = plt.subplots(figsize=(8, 4))
+west.plot(x="scan_time", y="range", cmap="ChaseSpectral", vmin=-10, vmax=70, ax=ax)
+ax.set(title="Looking west from the radar", xlabel="UTC", ylabel="km from the radar")
+ax.yaxis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
+plt.show()
+```
+
+You can see the storm come in from 250 km away, and pass over the radar just before 21:00.
+
+The time axis here is `scan_time`, the start of **each scan**, and not `vcp_time`, the start of the volume. In severe weather one volume has several low scans, and each needs its own time. {doc}`concepts/virtual-references` explains it, and how this works without a second copy of the data.
 
 ## Try it yourself
 

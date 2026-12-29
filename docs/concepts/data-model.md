@@ -59,7 +59,7 @@ What you need to choose (time, angle, type of scan, problems) is in small arrays
 | `vcp_time` | the volume | the patterns, `VCP-…` |
 | `scan_time` | one scan | the views |
 
-They differ because a volume takes minutes. An extra low scan can start four minutes after its volume. When minutes matter, use `scan_time`, which is in every sweep.
+They differ because a volume takes minutes. An extra low scan can start four minutes after its volume. When minutes matter, use `scan_time`, which is in every sweep. {ref}`A figure shows the difference <why-scan-time>`.
 
 ## Numbers are places, not angles
 
@@ -91,6 +91,7 @@ The names and the structure of a volume come from WMO FM 301, the radar profile 
 
 ## Go deeper
 
+- The lowest sweep as one time series: {doc}`virtual-references`
 - The storage below the tree: {doc}`storage`
 - Every group, with its shape: {doc}`/reference/tree`
 - What the numbers mean, with the equations: {doc}`measurements`

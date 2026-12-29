@@ -47,7 +47,7 @@ Rays are never averaged or interpolated. Each one goes to the nearest place of a
 
 `views/sweep_0` holds about 1.3 million scans and almost no data. Each of its chunks is a **reference**: the address of a chunk that is already in the dataset. The same bytes appear in two orders, by pattern and by time.
 
-This is why a view needs an extra permission when you open the dataset: Icechunk asks before it follows references.
+{doc}`virtual-references` explains when to use them. This is why a view needs an extra permission when you open the dataset: Icechunk asks before it follows references.
 
 ## Versions
 
