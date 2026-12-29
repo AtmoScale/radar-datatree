@@ -78,6 +78,8 @@ Weather radars save one file for each scan of the sky, every few minutes, for ye
 | **Built on** | [Zarr](https://zarr.dev), [Icechunk](https://icechunk.io) and `xarray.DataTree`, all open |
 | **Coming from V1?** | Read [what changed](concepts/v1-to-v2.md) |
 
+Not a programmer, or only curious? The AtmoScale website has [Radar DataTree in plain language](https://atmoscale.ai/radar-datatree.html) and a [live radar viewer](https://atmoscale.ai/live/) that runs in your browser.
+
 ```{toctree}
 :hidden:
 :caption: Get started

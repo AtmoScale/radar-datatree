@@ -52,6 +52,7 @@ radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`con
 - Say **dataset**, never *archive*, for what we publish (`nexrad-arco`). Published titles keep their words.
 - **Stream, never copy.** Do not show readers how to save or download the data; one shared dataset plus a
   named version is what makes results repeatable (`guides/stream-and-share.md`).
+- The docs say *how to use it*; atmoscale.ai says *what it is and why*. Link there, do not repeat it.
 - Keep the addresses of existing pages (`quickstart`, `glossary`, `about`, …): the notebooks and other
   sites link to them.
 

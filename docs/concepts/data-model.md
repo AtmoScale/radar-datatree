@@ -82,7 +82,7 @@ Without it, `georeference()` does not know where the radar is.
 
 ## Relation to the standards
 
-The names and the structure of a volume come from WMO FM 301 and CfRadial 2.1, and the attributes follow the [CF conventions](https://cfconventions.org/). The time axis across volumes, the extra groups and the labels are additions, so the dataset is **not** an FM 301 or CfRadial file, and does not claim to be.
+The names and the structure of a volume come from WMO FM 301 and CfRadial 2.1, and the attributes follow the [CF conventions](https://cfconventions.org/). The time axis across volumes, the extra groups and the labels are additions, so the dataset is **not** an FM 301 or CfRadial file, and does not claim to be. [What is FM-301?](https://atmoscale.ai/insights/fm-301-weather-radar-standard.html) introduces the standard.
 
 ## Go deeper
 

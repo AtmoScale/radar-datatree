@@ -22,10 +22,14 @@ Please credit NOAA for the data too: the attributes `acknowledgement` and `refer
 
 ## For institutions
 
-This project covers public data and what you can do with it on your own. If you manage a radar network, or need a dataset like this one for your own data, [AtmoScale](https://atmoscale.ai) builds and runs them:
+This project covers public data and what you can do with it on your own. If you manage a radar network, or need a dataset like this one for your own data, AtmoScale builds and runs them: see [radar archive modernization](https://atmoscale.ai/radar-archive-modernization.html).
 
-- [Radar archive modernization](https://atmoscale.ai/radar-archive-modernization.html)
+## On the AtmoScale website
+
 - [Radar DataTree, explained without code](https://atmoscale.ai/radar-datatree.html)
+- [NEXRAD ARCO](https://atmoscale.ai/data.html), the open dataset that these pages read
+- [Benchmarks](https://atmoscale.ai/insights/radar-datatree-benchmarks.html): how much time and data it saves
+- [What is FM-301?](https://atmoscale.ai/insights/fm-301-weather-radar-standard.html), the radar standard behind the names
 - [What is NEXRAD?](https://atmoscale.ai/what-is-nexrad.html), with a live viewer
 
 ## Built on

@@ -105,8 +105,8 @@ html_context = {
     "og_site_name": "AtmoScale",
     "og_title": "Radar DataTree",
     "og_description": (
-        "Stream petabyte-scale NEXRAD radar datasets from the cloud — the "
-        "open-source on-ramp to the AtmoScale platform."
+        "How to use Radar DataTree: read years of NEXRAD weather radar data from "
+        "the cloud with Python and xarray. Quickstart, guides and reference."
     ),
     "og_image": "https://atmoscale.github.io/radar-datatree/_static/social-card.png",
     "og_url_base": "https://atmoscale.github.io/radar-datatree/",

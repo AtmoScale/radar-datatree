@@ -4,8 +4,8 @@ Goal: a new user can start in minutes, and an expert can find every detail. The 
 
 ## Phase 1: new site for V2 (one PR)
 
-Kept on its own branch until V2 is fully released: `main` publishes the site. Where the docs will live
-(GitHub Pages or the AtmoScale website) is still open.
+Kept on its own branch until V2 is fully released: `main` publishes the site. The docs stay on GitHub
+Pages: atmoscale.ai says what it is and why, the docs say how to use it, and each links to the other.
 
 - [x] New structure: Get started, Guides, How it works, Reference, More
 - [x] Every example reads the public V2 dataset and runs in the docs build

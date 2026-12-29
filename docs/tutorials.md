@@ -13,7 +13,7 @@ These notebooks read the **V1** datasets, because they reproduce published resul
 | {doc}`3. QVP comparison <3.QVP-Workflow-Comparison>` | reproduce a figure of Ryzhkov et al. (2016) from files and from the dataset, and compare the time | Intermediate | 6 min |
 | {doc}`4. Rainfall at scale <4.QPE-Scaling-Benchmark>` | turn reflectivity into rainfall for one day, with templates for months | Intermediate | 1 min |
 
-Notebooks 3 and 4 are the two case studies of the {ref}`paper <citation>`.
+Notebooks 3 and 4 are the two case studies of the {ref}`paper <citation>`. For the results without code, read [the benchmarks](https://atmoscale.ai/insights/radar-datatree-benchmarks.html).
 
 ```{toctree}
 :hidden:
