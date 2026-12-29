@@ -377,3 +377,9 @@ img.logo__image {
   overflow-y: hidden;
   margin: 1rem 0 1.25rem;
 }
+
+/* Code cells: one border, from the code block inside */
+.bd-content div.cell div.cell_input {
+  border: none;
+  background-color: transparent;
+}

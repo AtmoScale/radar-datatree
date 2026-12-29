@@ -26,6 +26,8 @@ that moved — rather than every internal edit.
 - [What the numbers mean](concepts/measurements.md): the equations, limits and sources of each variable.
 - More figures made from the data: scan patterns over 15 years, one volume sweep by sweep, a map of
   missing data, and diagrams of the tree, the storage and the views.
+- [Use the extra sweeps](guides/extra-cuts.md) shows SAILS and MRLE repeats as maps, and
+  [Understand missing data](guides/missing-data.md) explains AVSET with a figure.
 - [From V1 to V2](concepts/v1-to-v2.md) says which dataset to use and what to change in your code.
 - Links to the AtmoScale website: benchmarks, the FM-301 standard and Radar DataTree in plain language.
 

@@ -48,7 +48,7 @@ radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`con
 - New readers come first: *Get started* and the guides use plain words and short examples; detail goes
   to `concepts/` and `reference/`.
 - Pages with `file_format: mystnb` in the front matter run against the public V2 dataset in every
-  uncached build. Keep each one under about 20 seconds and pin it to fixed past events.
+  uncached build. Keep each one under about 30 seconds and pin it to fixed past events.
 - Say **dataset**, never *archive*, for what we publish (`nexrad-arco`). Published titles keep their words.
 - **Stream, never copy.** Do not show readers how to save or download the data; one shared dataset plus a
   named version is what makes results repeatable (`guides/stream-and-share.md`).

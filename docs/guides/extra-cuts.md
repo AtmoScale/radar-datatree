@@ -17,6 +17,8 @@ In severe weather the radar can break its pattern to look again near the ground.
 
 `supplemental/sweep_k` always repeats `sweep_k`. If you only want every low scan in order of time, use a [view](low-level-series.md) instead.
 
+The radar can also do the opposite, and skip high angles to finish sooner. That is **AVSET**: {ref}`avset`.
+
 ```{code-cell} python
 ---
 tags: [hide-input]
@@ -100,7 +102,7 @@ plt.show()
 
 At each low angle there are two bars, one after the other: surveillance, then Doppler.
 
-## SAILS and MRLE
+## SAILS
 
 These sweeps have one more dimension, `sequence_number`: 1 is the first extra scan of the volume, 2 the second, 3 the third.
 
@@ -111,6 +113,57 @@ extra["scan_time"].to_pandas()
 ```
 
 Each row is a volume. Where the time is `NaT`, there was no extra scan. This is normal: the place exists in every volume so that all have the same shape.
+
+Here is the volume of 20:22, the third row. On the left is the regular sweep, and then its three SAILS repeats, all at 0.5°:
+
+```{code-cell} python
+regular = radar["VCP-212/sweep_0"].to_dataset(inherit="all_coords")
+regular = regular.sel(vcp_time="2020-08-10T20:22", method="nearest")
+volume = extra.sel(vcp_time="2020-08-10T20:22", method="nearest")
+
+scans = {"Regular": regular}
+for number in (1, 2, 3):
+    scans[f"SAILS {number}"] = volume.sel(sequence_number=number)
+```
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code of this figure"
+  code_prompt_hide: "Hide the code of this figure"
+---
+
+import cmweather  # noqa: F401
+
+
+def show(scan, ax, title, line, limits):
+    """Map of the reflectivity of one scan, with a dashed line as a fixed mark."""
+    near = scan[["DBZH", "scan_time"]].sel(range=slice(0, 90_000))  # only what the map shows
+    scan = near.xradar.georeference()
+    image = scan["DBZH"].plot(
+        x="x", y="y", cmap="ChaseSpectral", vmin=-10, vmax=70, ax=ax, add_colorbar=False
+    )
+    ax.axvline(line, color="black", ls="--", lw=1.2)
+    ax.plot(0, 0, "k^", ms=7)
+    ax.set(aspect="equal", xlabel="", ylabel="", **limits)
+    ax.set_title(f"{title}\n{scan['scan_time'].dt.strftime('%H:%M:%S').item()} UTC")
+    for axis in (ax.xaxis, ax.yaxis):  # metres, written in km
+        axis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
+    return image
+
+
+fig, axes = plt.subplots(1, 4, figsize=(14, 4), sharey=True, layout="constrained")
+limits = {"xlim": (-60_000, 30_000), "ylim": (-45_000, 45_000)}
+for ax, (name, scan) in zip(axes, scans.items(), strict=True):
+    image = show(scan, ax, name, -20_000, limits)
+fig.colorbar(image, ax=axes, label="Reflectivity [dBZ]", shrink=0.85)
+fig.supxlabel("km east of the radar (triangle)")
+fig.supylabel("km north of the radar")
+plt.show()
+```
+
+The dashed line is always 20 km west of the radar. The front of the storm crosses it and is several kilometres closer by the last repeat. With SAILS, the radar looked near the ground four times in this volume, instead of once.
 
 `scan_kind` says what each place holds. This small function turns codes into words, and works for any variable with codes:
 
@@ -133,6 +186,44 @@ print(scan["scan_time"].values)
 ```
 
 Its velocity is at the same `sequence_number` of `supplemental/sweep_1`.
+
+## MRLE
+
+MRLE repeats several low angles, not only the lowest one. It was designed for lines of storms, where small rotations form quickly near the ground. This line of storms crossed the radar on 10 June 2026, and the radar repeated four angles:
+
+```{code-cell} python
+when = "2026-06-10T21:05"
+pairs = {}
+for k in (0, 2, 4, 6):  # surveillance sweeps at 0.5°, 0.9° and 1.3°, and the 1.8° sweep
+    first = radar[f"VCP-212/sweep_{k}"].to_dataset(inherit="all_coords")
+    again = radar[f"VCP-212/supplemental/sweep_{k}"].to_dataset(inherit="all_coords")
+    pairs[k] = (
+        first.sel(vcp_time=when, method="nearest"),
+        again.sel(vcp_time=when, method="nearest").sel(sequence_number=1),
+    )
+```
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code of this figure"
+  code_prompt_hide: "Hide the code of this figure"
+---
+
+fig, axes = plt.subplots(2, 4, figsize=(14, 7.6), sharex=True, sharey=True, layout="constrained")
+limits = {"xlim": (-40_000, 60_000), "ylim": (-50_000, 50_000)}
+for column, (first, again) in zip(axes.T, pairs.values(), strict=True):
+    angle = f"{float(first['sweep_fixed_angle']):.1f}°"
+    show(first, column[0], f"Regular, {angle}", 20_000, limits)
+    image = show(again, column[1], f"MRLE, {angle}", 20_000, limits)
+fig.colorbar(image, ax=axes, label="Reflectivity [dBZ]", shrink=0.6)
+fig.supxlabel("km east of the radar (triangle)")
+fig.supylabel("km north of the radar")
+plt.show()
+```
+
+Each column is one angle: first the regular sweep, and below it the repeat. About three minutes pass between them, and the line of storms has moved east. The dashed line is always 20 km east of the radar. The Doppler sweeps are repeated too, in `supplemental/sweep_1`, `sweep_3` and `sweep_5`.
 
 ## MPDA
 
@@ -173,7 +264,7 @@ Use `.get()`, because a sweep that has no extra ones does not have the attribute
 
 The Radar Operations Center of the National Weather Service describes these techniques:
 
-- SAILS and AVSET: Daniel, A. E., J. N. Chrisman, S. D. Smith, and M. W. Miller, [*New WSR-88D Operational Techniques: Responding to Recent Weather Events*](https://www.weather.gov/media/roc/Papers/New_WSR-88D_Techniques_Final.pdf).
+- SAILS: Daniel, A. E., J. N. Chrisman, S. D. Smith, and M. W. Miller, [*New WSR-88D Operational Techniques: Responding to Recent Weather Events*](https://www.weather.gov/media/roc/Papers/New_WSR-88D_Techniques_Final.pdf).
 - MRLE: [*Mid-Volume Rescan of Low-Level Elevations: General Description*](https://roc.noaa.gov/public-documents/engineering-branch/new-technology/mrle/level-two/pdf/MRLE_General_Description_Doc_May_2016_V01.pdf), 2016.
 - MPDA: Zittel, W. D., [*Theory and Concept of Operations for Multi-PRF Dealiasing Algorithm's VCP 112*](https://roc.noaa.gov/WSR88D/PublicDocs/NewTechnology/Theory_ConOps_VCP112.pdf), 2019.
 

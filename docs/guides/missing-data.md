@@ -61,7 +61,7 @@ names = dict(
 kind.to_series().map(names).value_counts().to_frame("volumes")
 ```
 
-Before and after the storm the radar skipped the highest angle, because there was nothing up there to see. This is **AVSET**, and nothing is wrong.
+Before and after the storm the radar skipped the highest angle, because there was nothing up there to see. This is AVSET, {ref}`explained below <avset>`, and nothing is wrong.
 
 | `scan_kind` | A scan? | Meaning |
 |---|---|---|
@@ -77,6 +77,61 @@ To keep only real scans:
 real = top.isel(vcp_time=np.isin(kind, [1, 2, 3]))
 print(real.sizes["vcp_time"], "of", top.sizes["vcp_time"])
 ```
+
+(avset)=
+## AVSET: when the radar stops early
+
+AVSET means *Automated Volume Scan Evaluation and Termination*. After each sweep above 5°, the radar checks how much echo it found and how strong it is. If there is too little, higher sweeps would see only empty sky. So it ends the volume there and starts the next one.
+
+The gain is time: the radar is back near the ground sooner. The price is that the highest sweeps of that volume do not exist.
+
+Here is the day of the derecho. Each point is one volume:
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code of this figure"
+  code_prompt_hide: "Hide the code of this figure"
+---
+
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+
+day = radar["VCP-212"].to_dataset().sel(vcp_time=slice("2020-08-10T17:00", "2020-08-11T00:30"))
+early = day["avset_terminated"].values == 2
+minutes = (day["time_coverage_end"] - day["time_coverage_start"]) / np.timedelta64(1, "m")
+
+fig, (top, bottom) = plt.subplots(2, 1, figsize=(9, 5.2), sharex=True, layout="constrained")
+for ax, values in ((top, day["top_elevation"]), (bottom, minutes)):
+    ax.plot(day.vcp_time[~early], values[~early], "o", ms=6, color="#0A7FB0", label="complete")
+    ax.plot(day.vcp_time[early], values[early], "s", ms=5, color="#D9661A", label="ended early by AVSET")
+    ax.set_ylim(bottom=0)
+    ax.spines[["top", "right"]].set_visible(False)
+top.set_title("Highest angle scanned [°]", loc="left")
+top.legend(frameon=False, loc="lower right")
+bottom.set_title("Length of the volume [minutes]", loc="left")
+bottom.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
+bottom.set_xlabel("10 August 2020, UTC")
+plt.show()
+```
+
+While the storm was far away, the radar stopped at 6.4° and a volume took about 3 minutes. As the storm came near, its top was seen at higher and higher angles, until the radar needed all of them. The volumes then took up to 7 minutes, also because SAILS added its [extra sweeps](extra-cuts.md).
+
+This is common. In `VCP-212`, most volumes end early:
+
+```{code-cell} python
+ended_early = radar["VCP-212"].to_dataset()["avset_terminated"].load() == 2
+print(f"{float(ended_early.mean()):.0%} of the volumes of VCP-212")
+```
+
+In your work:
+
+- **To choose volumes**, use `avset_terminated` (2 means ended early) or `top_elevation`, both in the pattern.
+- **An `avset` sweep is not zero rain, and not an error.** The radar did not look there. It found little echo just below.
+- **For a vertical profile above the radar**, which needs the highest sweep, keep only the volumes that have it: `top_elevation > 19` in `VCP-212`.
+
+Source: Daniel, A. E., J. N. Chrisman, S. D. Smith, and M. W. Miller, [*New WSR-88D Operational Techniques: Responding to Recent Weather Events*](https://www.weather.gov/media/roc/Papers/New_WSR-88D_Techniques_Final.pdf), NOAA Radar Operations Center.
 
 ## Why is a gate NaN?
 

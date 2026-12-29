@@ -12,7 +12,7 @@ ARCO
 
 AVSET
   A function of the radar that ends a volume early when there is nothing to see
-  at the higher angles.
+  at the higher angles. {ref}`More, with a figure <avset>`.
 
 Batch
   A sweep that measures all the moments at once, used at middle angles.
