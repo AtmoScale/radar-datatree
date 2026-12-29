@@ -64,7 +64,7 @@ Short recipes: find scans, choose the right sweep, follow a storm in time, share
 :link: guides/machine-learning
 :link-type: doc
 
-Stream random samples of radar scans to PyTorch, fast and with nothing saved on your disk.
+Get batches of radar scans more than 100 times faster than from the radar files, with nothing saved on your disk.
 ```
 
 ```{grid-item-card} I want to know how it works

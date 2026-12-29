@@ -5,18 +5,52 @@ kernelspec:
   display_name: Python 3
 ---
 
-# Train a model
+# Get training batches fast
 
-A model learns from thousands of small samples in random order. The dataset can send them fast, with nothing saved on your disk, if you read it in the right way: **read blocks of consecutive scans, and cut the samples from memory.**
+To train a model you need thousands of small samples in random order. With the original radar files, most of the time goes to getting them out. With the dataset they come **more than 100 times faster**, and nothing is saved on your disk:
 
-Here the task is a *nowcast*: the model sees four low scans and predicts the one that comes three scans later. The same sampler works for any task that uses scans in a row.
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the plotting code"
+  code_prompt_hide: "Hide the plotting code"
+---
+
+import matplotlib.pyplot as plt
+
+# Medians of scripts/benchmark_batches.py, on 29 December 2026.
+speed = {"Radar files": 1.1, "Radar DataTree V2": 189}
+fig, ax = plt.subplots(figsize=(8, 1.9), layout="constrained")
+bars = ax.barh(list(speed), list(speed.values()), color=["#D9661A", "#0A7FB0"], height=0.6)
+ax.bar_label(bars, padding=5, fontsize=14, fontweight="bold")
+ax.invert_yaxis()
+ax.set_title("Training samples per second, the same samples from each source", loc="left", fontsize=11)
+ax.set_xticks([])
+ax.tick_params(labelsize=12, length=0)
+ax.spines[:].set_visible(False)
+plt.show()
+```
+
+One sample is seven low scans in a row, of 720 × 912 gates. A batch of eight takes about 7 seconds from the files, and about 0.04 seconds from the dataset. {ref}`How we measured it <batch-benchmark>`.
+
+## Why the files are slow
+
+A radar file holds one volume: all the sweeps, and all the moments. A sample needs a little of each file, but you have to download and unpack all of it. In the dataset, each scan of each moment has its own address:
+
+```{image} /_static/diagrams/files-or-dataset.svg
+:alt: To get seven low scans from radar files you download and unpack five whole files with all their sweeps. From the dataset you read only the seven scans
+:width: 100%
+```
+
+The rest of this page builds the sampler, step by step, with real storms. The samples are for a *nowcast*: the model sees four low scans and predicts the one that comes three scans later. The same sampler works for any task that uses scans in a row. The idea is in one picture: **read blocks of consecutive scans, and cut the samples from memory.**
 
 ```{image} /_static/diagrams/read-ahead.svg
 :alt: Blocks of consecutive scans are read once, windows of seven scans are cut from them in memory, and windows of several blocks are mixed in a batch
 :width: 100%
 ```
 
-## Open the lowest sweep
+## 1. Open the lowest sweep
 
 The {doc}`view </concepts/virtual-references>` `views/sweep_0` has every low scan in order of time, which is what a sampler needs. Two options matter here:
 
@@ -61,18 +95,79 @@ codes = view["DBZH"].sel(range=slice(0, 230_000))
 codes.sizes, codes.dtype
 ```
 
-## Choose the storms
+## 2. Choose the storms
 
-Keep whole storms apart for validation. Neighbouring scans are almost the same image, so if you split at random, the model is tested on what it has already seen.
+Neighbouring scans are almost the same image. If you split them at random, the model is tested on what it has already seen. So keep whole storms apart: ten days to train, and others to test.
 
 ```{code-cell} python
-train = [("2020-08-10T12:00", "2020-08-11T12:00"), ("2021-06-20T12:00", "2021-06-21T12:00")]
-validation = [("2023-07-12T12:00", "2023-07-13T12:00")]
+def day(date):
+    """24 hours from noon UTC, so that one night is not cut in two."""
+    start = pd.Timestamp(f"{date}T12:00")
+    return start, start + pd.Timedelta("24h")
+
+
+train = [
+    day(date)
+    for date in [
+        "2019-05-27", "2019-09-27", "2020-05-23", "2021-06-20", "2021-08-10",
+        "2021-10-11", "2022-07-23", "2023-07-28", "2024-07-14", "2024-07-15",
+    ]
+]  # fmt: skip
+test = [day("2020-08-10"), day("2023-07-12")]
 ```
 
-## The sampler
+One of the test days is the derecho of 10 August 2020, a line of storms with destructive wind that crossed Iowa and Illinois. We use it to show each step. This is what the radar saw:
 
-The first function lists the blocks. It starts a new one where the radar stopped for more than 12 minutes, so no window jumps over a gap:
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the plotting code"
+  code_prompt_hide: "Hide the plotting code"
+---
+
+import cmweather  # noqa: F401  adds the radar colormaps
+
+SEEN, TARGET = "#0A7FB0", "#7C5CBF"
+theta, r = np.deg2rad(codes["azimuth"].values), codes["range"].values
+
+
+def to_dbz(scans):
+    """Decode scans and add x and y, to draw them as maps."""
+    return xr.DataArray(
+        np.where(scans > 1, scans * 0.5 - 33.0, np.nan),
+        dims=("azimuth", "range"),
+        coords={
+            "x": (("azimuth", "range"), np.sin(theta)[:, None] * r),
+            "y": (("azimuth", "range"), np.cos(theta)[:, None] * r),
+        },
+    )
+
+
+def draw(ax, scan, title="", color=None, step=1):
+    image = to_dbz(scan)[::step, ::step].plot(
+        x="x", y="y", ax=ax, cmap="ChaseSpectral", vmin=-10, vmax=70, add_colorbar=False, rasterized=True
+    )
+    ax.set(aspect="equal", xlabel="", ylabel="", xticks=[], yticks=[])
+    ax.set_title(title, fontsize=10, color=color or "#0F2F4D")
+    for spine in ax.spines.values():
+        spine.set(color=color or "#CBD5E1", linewidth=2.5 if color else 1)
+    return image
+
+
+storm = codes.sel(scan_time=slice("2020-08-10T18:30", "2020-08-10T22:00"))
+storm = storm.isel(scan_time=np.linspace(0, storm.sizes["scan_time"] - 1, 5).astype(int)).load()
+
+fig, axes = plt.subplots(1, 5, figsize=(10, 2.5), layout="constrained")
+for ax, scan in zip(axes, storm, strict=True):
+    image = draw(ax, scan.values, pd.Timestamp(scan["scan_time"].values).strftime("%H:%M UTC"))
+fig.colorbar(image, ax=axes, shrink=0.8, label="Reflectivity [dBZ]")
+plt.show()
+```
+
+## 3. Read a block
+
+A **block** is 32 scans in a row, one to two hours of a storm, in one read. This function lists the blocks. It starts a new one where the radar stopped for more than 12 minutes, so no window jumps over a gap:
 
 ```{code-cell} python
 from itertools import pairwise
@@ -94,7 +189,31 @@ def find_blocks(times, storms, max_gap="12min"):
     return blocks
 ```
 
-The second one reads four blocks at the same time, mixes their windows and gives batches. While you use them, it reads the next four:
+Here is one block of the derecho. A **window** is one sample for the model: seven scans of the block, four that it sees (blue) and the last one, which it must predict (purple). Move the window one scan, and you have the next sample. Everything is in memory already.
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the plotting code"
+  code_prompt_hide: "Hide the plotting code"
+---
+
+times = view.indexes["scan_time"]
+first, last = next(b for b in find_blocks(times, test) if times[b[0]] > pd.Timestamp("2020-08-10T18:50"))
+block, when = codes.isel(scan_time=slice(first, last)).values, times[first:last]
+
+START = 9  # the window that is framed
+colors = {START + i: SEEN for i in range(4)} | {START + 6: TARGET}
+fig, axes = plt.subplots(4, 8, figsize=(10, 5.8), layout="constrained")
+for i, ax in enumerate(axes.flat):
+    draw(ax, block[i], f"{when[i]:%H:%M}", colors.get(i), step=3)
+plt.show()
+```
+
+## 4. Mix the windows
+
+If the model saw these windows in order, it would learn one storm, forget it, and learn the next. It needs them mixed. This function reads four blocks of different moments at the same time, mixes their windows and gives **batches** of eight. While you use them, it reads the next four:
 
 ```{code-cell} python
 from concurrent.futures import ThreadPoolExecutor
@@ -134,7 +253,7 @@ scans, minutes = next(batches(codes, blocks))
 print(scans.shape, scans.dtype)
 ```
 
-These are 8 windows of 7 scans. Here are two of them, with the time of each scan counted from the last one that the model sees:
+That is 8 windows of 7 scans. This is the last scan that the model sees in each one. Four blocks are mixed here:
 
 ```{code-cell} python
 ---
@@ -144,59 +263,42 @@ mystnb:
   code_prompt_hide: "Hide the plotting code"
 ---
 
-import cmweather  # noqa: F401  adds the radar colormaps
-import matplotlib.pyplot as plt
-
-shown = [0, 1, 2, 3, 6]
-busiest = np.argsort((scans > 1).mean(axis=(1, 2, 3)))[::-1][:2]
-theta, r = np.deg2rad(codes.azimuth.values), codes.range.values
-sample = xr.Dataset(
-    {"dbz": (("window", "scan", "azimuth", "range"), np.where(scans > 1, scans * 0.5 - 33.0, np.nan))},
-    coords={
-        "x": (("azimuth", "range"), np.sin(theta)[:, None] * r),
-        "y": (("azimuth", "range"), np.cos(theta)[:, None] * r),
-    },
-)
-fig, axes = plt.subplots(2, 5, figsize=(10, 4.4), layout="constrained")
-for row, w in zip(axes, busiest, strict=True):
-    for ax, s in zip(row, shown, strict=True):
-        image = sample["dbz"].isel(window=w, scan=s).plot(
-            x="x", y="y", ax=ax, cmap="ChaseSpectral", vmin=-10, vmax=70, add_colorbar=False, rasterized=True
-        )
-        ax.set(aspect="equal", xlabel="", ylabel="", xticks=[], yticks=[])
-        target = s == 6
-        ax.set_title("now" if s == 3 else f"{minutes[w, s]:+.0f} min", color="#7C5CBF" if target else "#0A7FB0", fontsize=11)
-        for spine in ax.spines.values():
-            spine.set(color="#7C5CBF" if target else "#0A7FB0", linewidth=2)
-fig.colorbar(image, ax=axes, shrink=0.8, label="Reflectivity [dBZ]")
-fig.suptitle("Blue: what the model sees. Purple: what it must predict")
+fig, axes = plt.subplots(2, 4, figsize=(10, 5.2), layout="constrained")
+for number, (ax, window) in enumerate(zip(axes.flat, scans, strict=True), start=1):
+    draw(ax, window[3], f"sample {number}", step=2)
 plt.show()
 ```
 
-## Why it is fast
+## 5. What the model sees
 
-Neighbouring windows share six of their seven scans. If you read each window alone, you ask for the same scan up to seven times. With blocks you ask for it about once:
+A radar scan is a circle, but a U-Net takes a rectangle. You do not have to make a map: the scan is already a table of azimuth and distance, and the model reads it like that. Here is one sample of the derecho, first as you see it and then as the model does:
 
 ```{code-cell} python
-windows = sum(last - first - WINDOW + 1 for first, last in blocks)
-pd.DataFrame(
-    {
-        "scans to read": [windows * WINDOW, sum(last - first for first, last in blocks)],
-        "scans per sample": [WINDOW, sum(last - first for first, last in blocks) / windows],
-    },
-    index=["one window at a time", "blocks of 32"],
-).round(1)
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the plotting code"
+  code_prompt_hide: "Hide the plotting code"
+---
+
+window, minutes_to = block[START : START + 7], (when[START : START + 7] - when[START + 3]).total_seconds() / 60
+fig, axes = plt.subplots(2, 5, figsize=(10, 4.6), layout="constrained")
+for column, i in enumerate([0, 1, 2, 3, 6]):
+    color = TARGET if i == 6 else SEEN
+    draw(axes[0, column], window[i], "now" if i == 3 else f"{minutes_to[i]:+.0f} min", color)
+    ax = axes[1, column]
+    to_dbz(window[i]).plot.imshow(ax=ax, cmap="ChaseSpectral", vmin=-10, vmax=70, add_colorbar=False)
+    ax.set(xlabel="distance", ylabel="azimuth, 0° to 360°" if column == 0 else "", xticks=[], yticks=[])
+    ax.spines[:].set(color=color, linewidth=2.5)
+fig.suptitle("Blue: what the model sees. Purple: what it must predict", fontsize=11)
+plt.show()
 ```
 
-Two more things help. The scans of a block are requested together, so there is less waiting. And the next blocks arrive while the model works on the ones before.
+The top edge and the bottom edge of the rectangle are neighbours in the sky, both to the north. The model below joins them.
 
-```{tip}
-Do you wait for data? Raise `together`, which reads more blocks at once and also mixes more moments in a batch. Does it use too much memory? Lower it. One block of 32 scans is 21 MB, and the sampler holds about twice `together` blocks.
-```
+## 6. Give the batches to PyTorch
 
-## Train with PyTorch
-
-The sampler already gives complete batches, so a plain loop is enough. PyTorch is not in the installation of these docs: get it from [pytorch.org](https://pytorch.org/get-started/locally/).
+The sampler already gives complete batches, so a plain loop is enough. Here `PolarUNet` is a small example, below. Use your own model in its place. PyTorch is not in the installation of these docs: get it from [pytorch.org](https://pytorch.org/get-started/locally/).
 
 ```python
 import torch
@@ -224,9 +326,7 @@ for epoch in range(10):
 
 To go back to dBZ: `prediction * 255 * 0.5 - 33`.
 
-This model is small, to show how the parts fit together. It is not a good forecast.
-
-:::{dropdown} A small U-Net for radar images
+:::{dropdown} The model: a small U-Net for radar images
 Two details are for radar. The image is a circle, so the edge at 360° continues at 0°: `wrap` joins them. And the time to the target changes from one sample to the next, so the model receives it as one more image.
 
 ```python
@@ -271,7 +371,77 @@ class PolarUNet(nn.Module):
 ```
 :::
 
-## Before you trust the result
+## Why blocks
+
+Neighbouring windows share six of their seven scans. If you read each window alone, you ask for the same scan up to seven times. With blocks you ask for it about once:
+
+```{code-cell} python
+windows = sum(last - first - WINDOW + 1 for first, last in blocks)
+pd.DataFrame(
+    {
+        "scans to read": [windows * WINDOW, sum(last - first for first, last in blocks)],
+        "scans per sample": [WINDOW, sum(last - first for first, last in blocks) / windows],
+    },
+    index=["one window at a time", "blocks of 32"],
+).round(1)
+```
+
+So the way you read matters too. This is the same dataset, read in three ways:
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the plotting code"
+  code_prompt_hide: "Hide the plotting code"
+---
+
+# Measured on 29 December 2026. Median of five runs of each.
+speed = {
+    "One sample at a time": 13,
+    "One sample at a time,\n4 reads at once": 47,
+    "Blocks of 32 scans,\n4 reads at once": 339,
+}
+fig, ax = plt.subplots(figsize=(8, 2.6), layout="constrained")
+bars = ax.barh(list(speed), list(speed.values()), color=["#94A3B8", "#94A3B8", SEEN], height=0.6)
+ax.bar_label(bars, padding=5, fontsize=12, fontweight="bold")
+ax.invert_yaxis()
+ax.set_title("Samples per second, each one 7 scans of 720 × 912 gates", loc="left", fontsize=11)
+ax.set_xticks([])
+ax.spines[["top", "right", "bottom"]].set_visible(False)
+plt.show()
+```
+
+**With the same number of reads at once, blocks are about 7 times faster.** These runs are longer than the ones above, about 800 samples each for the blocks, so the first wait counts less and the rate is higher.
+
+Two more things help. The scans of a block are requested together, so there is less waiting. And the next blocks arrive while the model works on the ones before.
+
+```{tip}
+Do you wait for data? Raise `together`, which reads more blocks at once and also mixes more moments in a batch. Does it use too much memory? Lower it. One block of 32 scans is 21 MB, and the sampler holds about twice `together` blocks.
+```
+
+(batch-benchmark)=
+## How we measured it
+
+Both sources give the same samples, in the same order. In each round we compared the values of the first files with the dataset, and they are the same. Only the source changes:
+
+| | Radar files | Radar DataTree V2 |
+|---|---|---|
+| Read from | NEXRAD Level II files, `s3://unidata-nexrad-level2` | `views/sweep_0` of this dataset |
+| Method | blocks of 32 scans, read ahead | blocks of 32 scans, read ahead |
+| At the same time | 8 processes, one file each | 4 blocks |
+| To get a scan | download the file, decode only the low sweeps with [xradar](https://docs.openradarscience.org/projects/xradar/) | read the scan |
+| Samples per second, median | 1.1 | 189 |
+| Lowest and highest | 1.1 to 1.6 | 150 to 302 |
+
+- **When and where:** 29 December 2026, a cloud machine with 4 processor cores, streaming from AWS. Your numbers depend on your connection and your processor.
+- **How much:** three rounds, one source after the other. Each round has 8 blocks from the ten training days, which is 208 samples in batches of 8.
+- **In favor of the files:** each file is opened once for all its low scans, and we found where those scans are before the clock started.
+- **What it does not say:** this is the time to load the data. It is not the time to train, and it says nothing about how good a model is. A faster file reader than xradar would make the difference smaller.
+
+Run it yourself: [`scripts/benchmark_batches.py`](https://github.com/AtmoScale/radar-datatree/blob/main/scripts/benchmark_batches.py).
+
+## Before you trust a model
 
 - **Three scans later is not a fixed time.** The radar changes its pace, and SAILS adds low scans. Look at the times in the figure. This is why the sampler gives `minutes`. If you need a fixed lead time, choose the target by `minutes` instead.
 - **Compare with doing nothing.** The simplest forecast says that nothing moves: `x[:, 3]`. A useful model is better than that, on storms that it did not see.

@@ -123,6 +123,6 @@ print("highest angle ", round(float(volume["top_elevation"]), 1), "degrees")
 
 ## Go deeper
 
-- Use these scans to train a model: {doc}`machine-learning`
+- Get these scans as training batches: {doc}`machine-learning`
 - Why views exist, and how they work without a copy: {doc}`/concepts/virtual-references`
 - What the extra scans are: {doc}`extra-cuts`

@@ -9,7 +9,7 @@ Each guide answers one question with code that you can copy. They all start by o
 | follow a place or a storm in time, with every low scan | {doc}`low-level-series` |
 | use the extra sweeps of SAILS, MRLE and MPDA | {doc}`extra-cuts` |
 | know why a value is NaN, or a scan is empty | {doc}`missing-data` |
-| train a model, with fast random samples | {doc}`machine-learning` |
+| get training batches for a model, fast | {doc}`machine-learning` |
 | share a result that others can repeat, without copying data | {doc}`stream-and-share` |
 | make it faster, or use less memory | {doc}`performance` |
 
