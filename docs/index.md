@@ -140,7 +140,7 @@ The equations and the limits behind the data, checked with real scans.
 :width: 100%
 ```
 
-Weather radars save one file for each scan of the sky, every few minutes, for years. The files are public, but to study a storm you first have to find them, download them and decode them one by one.
+Weather radars save one file for each radar scan, every few minutes, for years. The files are public, but to examine a storm you first have to find them, download them and decode them one by one.
 
 **Radar DataTree** does that work once. It arranges all the scans of a radar in one tree, ordered by time, that you open with [xarray](https://docs.xarray.dev/). You stream it, as you stream a film: everyone reads the same dataset, and nobody needs a copy. It is open source, and reading the data needs no account.
 

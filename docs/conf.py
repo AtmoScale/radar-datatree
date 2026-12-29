@@ -90,6 +90,25 @@ html_theme_options = {
         "Apache 2.0 licensed. Something does not work? "
         '<a href="https://github.com/AtmoScale/radar-datatree/issues">'
         "Open an issue on GitHub</a>."
+        '<span class="rdt-social">Follow AtmoScale:'
+        + "".join(
+            f'<a href="{url}"><i class="fa-brands {icon}" aria-hidden="true"></i> {name}</a>'
+            for name, icon, url in (
+                (
+                    "LinkedIn",
+                    "fa-linkedin",
+                    "https://www.linkedin.com/company/atmoscale/",
+                ),
+                (
+                    "Instagram",
+                    "fa-instagram",
+                    "https://www.instagram.com/atmoscale.ai/",
+                ),
+                ("TikTok", "fa-tiktok", "https://www.tiktok.com/@atmoscaleai"),
+                ("GitHub", "fa-github", "https://github.com/AtmoScale"),
+            )
+        )
+        + "</span>"
     ),
 }
 

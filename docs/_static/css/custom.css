@@ -582,3 +582,16 @@ dialog.bd-sidebar-primary {
   margin-bottom: 0.4rem;
   text-transform: uppercase;
 }
+
+/* Social media, in the footer of every page */
+.rdt-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.4rem;
+}
+
+.rdt-social a {
+  text-decoration: none;
+  white-space: nowrap;
+}

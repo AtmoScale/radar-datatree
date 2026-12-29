@@ -33,6 +33,10 @@ This project covers public data and what you can do with it on your own. If you 
 - [What is FM-301?](https://atmoscale.ai/insights/fm-301-weather-radar-standard.html), the radar standard behind the names
 - [What is NEXRAD?](https://atmoscale.ai/what-is-nexrad.html), with a live viewer
 
+## Follow AtmoScale
+
+[LinkedIn](https://www.linkedin.com/company/atmoscale/) · [Instagram](https://www.instagram.com/atmoscale.ai/) · [TikTok](https://www.tiktok.com/@atmoscaleai) · [GitHub](https://github.com/AtmoScale)
+
 ## Built on
 
 [xarray](https://docs.xarray.dev/) · [Zarr](https://zarr.dev) · [Icechunk](https://icechunk.io) · [xradar](https://docs.openradarscience.org/projects/xradar/) · [rustytree](https://pypi.org/project/rustytree-xarray/)

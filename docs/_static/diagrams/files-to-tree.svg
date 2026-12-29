@@ -34,7 +34,7 @@
 <path d="M252 176h28l14 14v54h-42z" fill="#fff" stroke="#D9661A" stroke-width="2"/>
 <path d="M280 176v14h14" fill="none" stroke="#D9661A" stroke-width="2"/>
 <text x="273" y="223" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">212</text>
-<text x="28" y="286" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">To study a storm: find them,</text>
+<text x="28" y="286" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">To examine a storm: find them,</text>
 <text x="28" y="305" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">download them, decode them all.</text>
 <line x1="322" y1="165" x2="386" y2="165" stroke="#4A5C6E" stroke-width="2" marker-end="url(#a)"/>
 <text x="410" y="38" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">Radar DataTree: one tree</text>
