@@ -265,33 +265,71 @@ html[data-theme="dark"] .bd-content :not(pre) > code {
  * 6. Sidebar polish
  * ============================================================ */
 
-.bd-sidebar-primary .nav-link.active {
+.bd-sidebar-primary .bd-sidenav li > a {
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.bd-sidebar-primary .bd-sidenav li > a:hover {
+  background-color: var(--rdt-bg-elevated);
+  color: var(--rdt-teal-700);
+}
+
+/* The page you are reading */
+.bd-sidebar-primary .bd-sidenav li.active > a,
+.bd-sidebar-primary .bd-sidenav li.active > a:hover {
+  background-color: color-mix(in srgb, var(--rdt-teal-500) 14%, transparent);
+  box-shadow: none;
   color: var(--rdt-teal-700);
   font-weight: 600;
-  border-left: 3px solid var(--rdt-teal-500);
-  padding-left: calc(1rem - 3px);
 }
 
-html[data-theme="dark"] .bd-sidebar-primary .nav-link.active {
-  color: var(--rdt-teal-500);
-}
-
-.bd-sidebar-primary .nav-link:hover {
+.bd-sidebar-primary p.caption,
+.bd-sidebar-primary p.caption .caption-text {
   color: var(--rdt-teal-700);
-}
-
-.bd-sidebar-primary .caption,
-.bd-sidebar-primary p.caption {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--rdt-text-muted);
-  margin-top: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.bd-sidebar-primary .bd-sidenav .toctree-l1 > a {
-  font-weight: 500;
+/* The same size in every window: the theme makes the text larger in a small one */
+#pst-primary-sidebar.bd-sidebar-primary {
+  font-size: 0.9rem;
+}
+
+/* The theme hides the index below 992px. Keep it at the left in a small window or
+ * a tablet. On a phone there is no room, so the button says what it opens. */
+@media (min-width: 680px) and (max-width: 991.98px) {
+  #pst-primary-sidebar.bd-sidebar-primary {
+    border-right: 1px solid var(--rdt-border);
+    flex: 0 0 13rem;
+    height: auto;
+    margin-left: 0;
+    max-height: 100vh;
+    max-width: none;
+    padding: 1rem 0.6rem;
+    position: sticky;
+    top: 0;
+    transition: none;
+    visibility: visible;
+    width: 13rem;
+    z-index: 1;
+  }
+
+  button.sidebar-toggle.primary-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 679.98px) {
+  button.sidebar-toggle.primary-toggle::after {
+    content: "Index";
+    font-family: var(--rdt-font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-left: 0.4rem;
+  }
 }
 
 /* ============================================================
@@ -382,4 +420,107 @@ img.logo__image {
 .bd-content div.cell div.cell_input {
   border: none;
   background-color: transparent;
+}
+
+/* ============================================================
+ * 9. AtmoScale brand: bar at the top, closing band of the home page
+ * ============================================================ */
+
+.rdt-brandbar {
+  align-items: center;
+  background: #0B0D17;
+  display: flex;
+  font-family: var(--rdt-font-body);
+  font-size: 0.92rem;
+  gap: 1rem;
+  padding: 0.6rem 1.25rem;
+}
+
+.rdt-brandbar a {
+  color: #E0E6ED;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rdt-brandbar a:hover {
+  color: #00D4FF;
+}
+
+.rdt-brandbar-logo img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+
+.rdt-brandbar-name {
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  color: #B8C2D2;
+  padding-left: 1rem;
+  white-space: nowrap;
+}
+
+.rdt-brandbar-links {
+  display: flex;
+  gap: 1.4rem;
+  margin-left: auto;
+}
+
+.rdt-brandbar a.rdt-brandbar-cta {
+  background: #00D4FF;
+  border-radius: 999px;
+  color: #0B0D17;
+  font-weight: 600;
+  padding: 0.3rem 1rem;
+}
+
+.rdt-brandbar a.rdt-brandbar-cta:hover {
+  background: #7DE8FF;
+  color: #0B0D17;
+}
+
+@media (max-width: 767.98px) {
+  .rdt-brandbar-links {
+    display: none;
+  }
+
+  .rdt-brandbar a.rdt-brandbar-cta {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .rdt-brandbar-name {
+    display: none;
+  }
+}
+
+.bd-content .rdt-band {
+  background: linear-gradient(120deg, #0B0D17, #0F2F4D);
+  border-radius: 0.875rem;
+  color: #E0E6ED;
+  margin: 2.5rem 0 1rem;
+  padding: 1.5rem 1.75rem;
+}
+
+.bd-content .rdt-band strong {
+  color: #FFFFFF;
+  display: block;
+  font-family: var(--rdt-font-display);
+  font-size: 1.35rem;
+}
+
+.bd-content .rdt-band .sd-btn {
+  background-color: #00D4FF !important;
+  border-color: #00D4FF !important;
+  color: #0B0D17 !important;
+  font-weight: 600;
+}
+
+.bd-content .rdt-eyebrow {
+  color: var(--rdt-teal-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
 }

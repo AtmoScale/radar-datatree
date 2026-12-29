@@ -1,0 +1,14 @@
+{# AtmoScale bar at the top of every page. It takes the place of the theme's
+   announcement, which we do not use. Always dark, like atmoscale.ai. #}
+<aside class="rdt-brandbar d-print-none" aria-label="AtmoScale">
+  <a class="rdt-brandbar-logo" href="{{ og_atmoscale_url }}">
+    <img src="{{ pathto('_static/atmoscale-logo.png', 1) }}" alt="AtmoScale" width="1239" height="176" />
+  </a>
+  <span class="rdt-brandbar-name">Radar DataTree docs</span>
+  <nav class="rdt-brandbar-links" aria-label="AtmoScale website">
+    <a href="{{ og_atmoscale_url }}/data.html">Open data</a>
+    <a href="{{ og_atmoscale_url }}/insights/radar-datatree-benchmarks.html">Benchmarks</a>
+    <a href="{{ og_atmoscale_url }}/live/">Live radar</a>
+  </nav>
+  <a class="rdt-brandbar-cta" href="{{ og_atmoscale_url }}/contact.html">Talk to us</a>
+</aside>

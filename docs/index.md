@@ -7,6 +7,9 @@
 :::{grid-item}
 :class: rdt-hero-text
 
+{.rdt-eyebrow}
+Open source, by AtmoScale
+
 {.rdt-hero-lead}
 Years of weather radar data in one dataset.
 
@@ -145,10 +148,41 @@ Weather radars save one file for each scan of the sky, every few minutes, for ye
 |---|---|
 | **Data today** | NEXRAD radar KLOT (Chicago), from October 2011. See [available datasets](reference/datasets.md) |
 | **You need** | Python 3.12 or later, and basic knowledge of xarray |
-| **Built on** | [Zarr](https://zarr.dev), [Icechunk](https://icechunk.io) and `xarray.DataTree`, all open |
 | **Coming from V1?** | Read [what changed](concepts/v1-to-v2.md) |
 
-Not a programmer, or only curious? The AtmoScale website has [Radar DataTree in plain language](https://atmoscale.ai/radar-datatree.html) and a [live radar viewer](https://atmoscale.ai/live/) that runs in your browser.
+## The technology
+
+Radar DataTree is built by [AtmoScale](https://atmoscale.ai), a company that turns weather radar data into open datasets in the cloud. Three parts work together:
+
+```{image} /_static/diagrams/technology.svg
+:alt: Radar files from NOAA go into Radar DataTree, the data model. NEXRAD ARCO is the open dataset, stored with Zarr and Icechunk. The package rustytree opens it in Python with xarray. The last three are made by AtmoScale
+:width: 100%
+```
+
+- **[Radar DataTree](concepts/data-model.md)**, the data model. It adds time to the radar standard of the World Meteorological Organization, FM 301.
+- **[NEXRAD ARCO](reference/datasets.md)**, the open dataset. It is on AWS, and anyone can read it without an account.
+- **[rustytree](https://github.com/AtmoScale/rustytree)**, the package that opens the tree. It is written in Rust, and works with xarray.
+
+They stand on open projects: [Zarr](https://zarr.dev), [Icechunk](https://icechunk.io), [xarray](https://docs.xarray.dev/) and [xradar](https://docs.openradarscience.org/projects/xradar/).
+
+Not a programmer, or only curious? AtmoScale has [Radar DataTree in plain language](https://atmoscale.ai/radar-datatree.html) and a [live radar viewer](https://atmoscale.ai/live/) that runs in your browser.
+
+:::{div} rdt-band
+**Do you have radar data of your own?**
+AtmoScale can turn it into a dataset like this one, and train your team to use it.
+
+```{button-link} https://atmoscale.ai/contact.html
+:color: primary
+
+Talk to AtmoScale
+```
+:::
+
+```{toctree}
+:hidden:
+
+Docs home <self>
+```
 
 ```{toctree}
 :hidden:

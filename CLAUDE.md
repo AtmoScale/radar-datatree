@@ -64,6 +64,9 @@ radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`con
 - The paper section describes **V1** (KVNX). Keep it apart from the V2 pages, and do not change its numbers
   unless the paper changes.
 - Do not promise that named versions (tags) are permanent until the maintainer confirms it.
+- **AtmoScale brand**: every page has the dark bar of `docs/_templates/sections/announcement.html`, and the home page
+  has *The technology* and a closing band. Keep promotion there, and out of the guides.
+- The index at the left must stay visible down to 680px (`custom.css`, section 6).
 - The docs say *how to use it*; atmoscale.ai says *what it is and why*. Link there, do not repeat it.
 - Keep the addresses of existing pages (`quickstart`, `glossary`, `about`, …): the notebooks and other
   sites link to them.

@@ -84,7 +84,7 @@ html_theme_options = {
     "pygments_light_style": "tango",
     "pygments_dark_style": "monokai",
     "extra_footer": (
-        'An open-source project by <a href="https://atmoscale.ai">AtmoScale</a>. '
+        'Radar DataTree is built by <a href="https://atmoscale.ai">AtmoScale</a>. '
         "Apache 2.0 licensed."
     ),
 }
