@@ -43,7 +43,7 @@ The derecho of 10 August 2020 approaching Chicago. The [quickstart](quickstart.m
 
 ## Where do you want to start?
 
-````{grid} 1 1 3 3
+````{grid} 1 1 2 2
 :gutter: 3
 
 ```{grid-item-card} I am new here
@@ -58,6 +58,13 @@ Install the packages, open the dataset and plot a storm. It takes about five min
 :link-type: doc
 
 Short recipes: find scans, choose the right sweep, follow a storm in time, share a result that others can repeat.
+```
+
+```{grid-item-card} I want to train a model
+:link: guides/machine-learning
+:link-type: doc
+
+Stream random samples of radar scans to PyTorch, fast and with nothing saved on your disk.
 ```
 
 ```{grid-item-card} I want to know how it works
@@ -204,6 +211,7 @@ guides/moments
 guides/low-level-series
 guides/extra-cuts
 guides/missing-data
+guides/machine-learning
 guides/stream-and-share
 guides/performance
 ```

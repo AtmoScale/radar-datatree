@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 508" role="img" aria-label="Neighbouring blocks of consecutive scans are read once, windows of seven scans are cut from them in memory, and windows of several blocks are mixed in a batch">
+<title>Neighbouring blocks of consecutive scans are read once, windows of seven scans are cut from them in memory, and windows of several blocks are mixed in a batch</title>
+<rect x="1" y="1" width="898" height="506" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="36" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">1. Read blocks of consecutive scans</text>
+<text x="28" y="58" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">Each block is one read. Two neighbours share six scans, so no window is lost between them.</text>
+<text x="28" y="102" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="start" font-weight="bold">block A</text>
+<text x="28" y="142" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="start" font-weight="bold">block B</text>
+<rect x="130" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="145.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="171" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="186.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">2</text>
+<rect x="212" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="227.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">3</text>
+<rect x="253" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="268.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">4</text>
+<rect x="294" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="309.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">5</text>
+<rect x="335" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="350.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">6</text>
+<rect x="376" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="391.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">7</text>
+<rect x="417" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="432.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">8</text>
+<rect x="458" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="473.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">9</text>
+<rect x="499" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="514.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">10</text>
+<rect x="540" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="555.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">11</text>
+<rect x="581" y="82" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="596.0" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">12</text>
+<rect x="376" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="391.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">7</text>
+<rect x="417" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="432.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">8</text>
+<rect x="458" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="473.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">9</text>
+<rect x="499" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="514.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">10</text>
+<rect x="540" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="555.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">11</text>
+<rect x="581" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="596.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">12</text>
+<rect x="622" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="637.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">13</text>
+<rect x="663" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="678.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">14</text>
+<rect x="704" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="719.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">15</text>
+<rect x="745" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="760.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">16</text>
+<rect x="786" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="801.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">17</text>
+<rect x="827" y="122" width="30" height="30" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="842.0" y="141.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#D9661A" text-anchor="middle" font-weight="bold">18</text>
+<text x="28" y="200" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">2. Cut the windows in memory</text>
+<text x="28" y="222" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">Seven scans each: four that the model sees, and the last one, which it must predict. Nothing is read again.</text>
+<rect x="130" y="240" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="145.0" y="259.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="171" y="240" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="186.0" y="259.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">2</text>
+<rect x="212" y="240" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="227.0" y="259.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">3</text>
+<rect x="253" y="240" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="268.0" y="259.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">4</text>
+<rect x="294" y="240" width="30" height="30" rx="4" fill="#94A3B822" stroke="#94A3B8" stroke-width="2"/>
+<text x="309.0" y="259.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle" font-weight="bold">5</text>
+<rect x="335" y="240" width="30" height="30" rx="4" fill="#94A3B822" stroke="#94A3B8" stroke-width="2"/>
+<text x="350.0" y="259.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle" font-weight="bold">6</text>
+<rect x="376" y="240" width="30" height="30" rx="4" fill="#7C5CBF22" stroke="#7C5CBF" stroke-width="2"/>
+<text x="391.0" y="259.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#7C5CBF" text-anchor="middle" font-weight="bold">7</text>
+<rect x="171" y="278" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="186.0" y="297.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">2</text>
+<rect x="212" y="278" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="227.0" y="297.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">3</text>
+<rect x="253" y="278" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="268.0" y="297.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">4</text>
+<rect x="294" y="278" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="309.0" y="297.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">5</text>
+<rect x="335" y="278" width="30" height="30" rx="4" fill="#94A3B822" stroke="#94A3B8" stroke-width="2"/>
+<text x="350.0" y="297.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle" font-weight="bold">6</text>
+<rect x="376" y="278" width="30" height="30" rx="4" fill="#94A3B822" stroke="#94A3B8" stroke-width="2"/>
+<text x="391.0" y="297.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle" font-weight="bold">7</text>
+<rect x="417" y="278" width="30" height="30" rx="4" fill="#7C5CBF22" stroke="#7C5CBF" stroke-width="2"/>
+<text x="432.0" y="297.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#7C5CBF" text-anchor="middle" font-weight="bold">8</text>
+<rect x="212" y="316" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="227.0" y="335.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">3</text>
+<rect x="253" y="316" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="268.0" y="335.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">4</text>
+<rect x="294" y="316" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="309.0" y="335.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">5</text>
+<rect x="335" y="316" width="30" height="30" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="350.0" y="335.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0A7FB0" text-anchor="middle" font-weight="bold">6</text>
+<rect x="376" y="316" width="30" height="30" rx="4" fill="#94A3B822" stroke="#94A3B8" stroke-width="2"/>
+<text x="391.0" y="335.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle" font-weight="bold">7</text>
+<rect x="417" y="316" width="30" height="30" rx="4" fill="#94A3B822" stroke="#94A3B8" stroke-width="2"/>
+<text x="432.0" y="335.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle" font-weight="bold">8</text>
+<rect x="458" y="316" width="30" height="30" rx="4" fill="#7C5CBF22" stroke="#7C5CBF" stroke-width="2"/>
+<text x="473.0" y="335.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#7C5CBF" text-anchor="middle" font-weight="bold">9</text>
+<text x="513" y="260" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="start" font-weight="bold">4 scans in</text>
+<text x="513" y="298" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="start" font-weight="bold">2 scans of waiting</text>
+<text x="513" y="336" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#7C5CBF" text-anchor="start" font-weight="bold">1 scan to predict</text>
+<text x="28" y="396" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">3. Mix windows of several blocks in each batch</text>
+<text x="28" y="418" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">So one batch shows the model different moments, not one storm in a row.</text>
+<rect x="130" y="438" width="150" height="42" rx="6" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="205" y="464" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">scans 9 to 15</text>
+<rect x="302" y="438" width="150" height="42" rx="6" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="377" y="464" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">scans 2 to 8</text>
+<rect x="474" y="438" width="150" height="42" rx="6" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
+<text x="549" y="464" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">scans 12 to 18</text>
+<rect x="646" y="438" width="150" height="42" rx="6" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
+<text x="721" y="464" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">scans 5 to 11</text>
+</svg>

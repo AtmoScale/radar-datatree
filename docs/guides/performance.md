@@ -43,6 +43,8 @@ The smallest piece you can read is **one moment of one scan**. This decides what
 
 So if you need several points, take them all from the same read.
 
+If you need many samples in random order, for example to train a model, read blocks and cut the samples from them: {doc}`machine-learning`.
+
 ## 4. Use less memory
 
 Values become `float64` when they are read, which is 8 times larger than what is stored for `DBZH`. Convert them, and do long periods in parts:
