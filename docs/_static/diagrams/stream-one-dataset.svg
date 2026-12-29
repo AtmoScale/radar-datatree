@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" role="img" aria-label="Three people with three different copies, compared with three people who read one dataset with a named version">
 <title>Three people with three different copies, compared with three people who read one dataset with a named version</title>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5C6E"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0A7FB0"/></marker></defs>
 <rect x="1" y="1" width="898" height="288" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="1.5" />
 <text x="28" y="38" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">Everyone keeps a copy</text>
 <text x="28" y="60" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">Which one did the study use?</text>
 <line x1="450" y1="24" x2="450" y2="276" stroke="#CBD5E1" stroke-width="1.5" />
-<rect x="46" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" />
-<path d="M38 140h76l-6 8h-64z" fill="#0F2F4D"/>
-<path d="M36 186v48a40.0 9 0 0 0 80 0v-48" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
-<ellipse cx="76.0" cy="186" rx="40.0" ry="9" fill="#fff" stroke="#D9661A" stroke-width="2"/>
-<text x="76.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">March?</text>
-<line x1="76" y1="152" x2="76" y2="172" stroke="#4A5C6E" stroke-width="2" />
-<rect x="176" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" />
-<path d="M168 140h76l-6 8h-64z" fill="#0F2F4D"/>
-<path d="M166 186v48a40.0 9 0 0 0 80 0v-48" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
-<ellipse cx="206.0" cy="186" rx="40.0" ry="9" fill="#fff" stroke="#D9661A" stroke-width="2"/>
-<text x="206.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">fixed?</text>
-<line x1="206" y1="152" x2="206" y2="172" stroke="#4A5C6E" stroke-width="2" />
-<rect x="306" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" />
-<path d="M298 140h76l-6 8h-64z" fill="#0F2F4D"/>
-<path d="M296 186v48a40.0 9 0 0 0 80 0v-48" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/>
-<ellipse cx="336.0" cy="186" rx="40.0" ry="9" fill="#fff" stroke="#D9661A" stroke-width="2"/>
-<text x="336.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">May?</text>
-<line x1="336" y1="152" x2="336" y2="172" stroke="#4A5C6E" stroke-width="2" />
+<g transform="translate(0 108)"><rect x="46" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" /></g>
+<g transform="translate(0 108)"><path d="M38 140h76l-6 8h-64z" fill="#0F2F4D"/></g>
+<g transform="translate(0 -92)"><path d="M36 186v48a40.0 9 0 0 0 80 0v-48" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><ellipse cx="76.0" cy="186" rx="40.0" ry="9" fill="#fff" stroke="#D9661A" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><text x="76.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">March?</text></g>
+<line x1="76" y1="162" x2="76" y2="196" stroke="#4A5C6E" stroke-width="2"/>
+<g transform="translate(0 108)"><rect x="176" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" /></g>
+<g transform="translate(0 108)"><path d="M168 140h76l-6 8h-64z" fill="#0F2F4D"/></g>
+<g transform="translate(0 -92)"><path d="M166 186v48a40.0 9 0 0 0 80 0v-48" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><ellipse cx="206.0" cy="186" rx="40.0" ry="9" fill="#fff" stroke="#D9661A" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><text x="206.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">fixed?</text></g>
+<line x1="206" y1="162" x2="206" y2="196" stroke="#4A5C6E" stroke-width="2"/>
+<g transform="translate(0 108)"><rect x="306" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" /></g>
+<g transform="translate(0 108)"><path d="M298 140h76l-6 8h-64z" fill="#0F2F4D"/></g>
+<g transform="translate(0 -92)"><path d="M296 186v48a40.0 9 0 0 0 80 0v-48" fill="#D9661A22" stroke="#D9661A" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><ellipse cx="336.0" cy="186" rx="40.0" ry="9" fill="#fff" stroke="#D9661A" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><text x="336.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">May?</text></g>
+<line x1="336" y1="162" x2="336" y2="196" stroke="#4A5C6E" stroke-width="2"/>
 <text x="478" y="38" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">Everyone streams one dataset</text>
 <text x="478" y="60" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">The version has a name, so the answer is clear.</text>
-<rect x="520" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" />
-<path d="M512 140h76l-6 8h-64z" fill="#0F2F4D"/>
-<line x1="646" y1="190" x2="550" y2="152" stroke="#0A7FB0" stroke-width="2" />
-<rect x="640" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" />
-<path d="M632 140h76l-6 8h-64z" fill="#0F2F4D"/>
-<line x1="670" y1="190" x2="670" y2="152" stroke="#0A7FB0" stroke-width="2" />
-<rect x="760" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" />
-<path d="M752 140h76l-6 8h-64z" fill="#0F2F4D"/>
-<line x1="694" y1="190" x2="790" y2="152" stroke="#0A7FB0" stroke-width="2" />
-<path d="M590 196v52a80.0 9 0 0 0 160 0v-52" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/>
-<ellipse cx="670.0" cy="196" rx="80.0" ry="9" fill="#fff" stroke="#0A7FB0" stroke-width="2"/>
-<text x="670.0" y="234.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">version “bulk”</text>
+<g transform="translate(0 108)"><rect x="520" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" /></g>
+<g transform="translate(0 108)"><path d="M512 140h76l-6 8h-64z" fill="#0F2F4D"/></g>
+<line x1="622" y1="171" x2="556" y2="196" stroke="#0A7FB0" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(0 108)"><rect x="640" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" /></g>
+<g transform="translate(0 108)"><path d="M632 140h76l-6 8h-64z" fill="#0F2F4D"/></g>
+<line x1="670" y1="171" x2="670" y2="196" stroke="#0A7FB0" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(0 108)"><rect x="760" y="96" width="60" height="38" rx="4" fill="#fff" stroke="#0F2F4D" stroke-width="2" /></g>
+<g transform="translate(0 108)"><path d="M752 140h76l-6 8h-64z" fill="#0F2F4D"/></g>
+<line x1="718" y1="171" x2="784" y2="196" stroke="#0A7FB0" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(0 -92)"><path d="M590 196v52a80.0 9 0 0 0 160 0v-52" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><ellipse cx="670.0" cy="196" rx="80.0" ry="9" fill="#fff" stroke="#0A7FB0" stroke-width="2"/></g>
+<g transform="translate(0 -92)"><text x="670.0" y="234.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">version “bulk”</text></g>
 </svg>
