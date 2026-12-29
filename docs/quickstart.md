@@ -65,18 +65,18 @@ import cmweather  # color maps for radar
 import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(7.5, 6))
-image = ax.pcolormesh(
-    scan.x / 1000, scan.y / 1000, scan.DBZH, cmap="ChaseSpectral", vmin=-10, vmax=70
-)
-fig.colorbar(image, label="Reflectivity [dBZ]")
+scan["DBZH"].plot(x="x", y="y", cmap="ChaseSpectral", vmin=-10, vmax=70, ax=ax)
 ax.set(
     title=f"KLOT, {str(scan.scan_time.values)[:16]} UTC",
     xlabel="km east of the radar",
     ylabel="km north of the radar",
-    xlim=(-200, 200),
-    ylim=(-200, 200),
+    xlim=(-200_000, 200_000),
+    ylim=(-200_000, 200_000),
     aspect="equal",
 )
+# x and y are in metres: write the ticks in km
+for axis in (ax.xaxis, ax.yaxis):
+    axis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
 plt.show()
 ```
 

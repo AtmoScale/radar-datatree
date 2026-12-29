@@ -104,11 +104,14 @@ panels = [
 ]
 fig, axes = plt.subplots(2, 3, figsize=(13, 8), sharex=True, sharey=True)
 for ax, (scan, name, cmap, low, high) in zip(axes.flat, panels, strict=True):
-    image = ax.pcolormesh(
-        scan.x / 1000, scan.y / 1000, scan[name], cmap=cmap, vmin=low, vmax=high
+    scan[name].plot(
+        x="x", y="y", cmap=cmap, vmin=low, vmax=high, ax=ax,
+        cbar_kwargs={"shrink": 0.8, "label": scan[name].attrs["units"]},
     )
-    fig.colorbar(image, ax=ax, shrink=0.8, label=scan[name].attrs["units"])
-    ax.set(title=name, xlim=(-150, 150), ylim=(-150, 150), aspect="equal")
+    ax.set(title=name, xlabel="", ylabel="", aspect="equal")
+    ax.set(xlim=(-150_000, 150_000), ylim=(-150_000, 150_000))
+    for axis in (ax.xaxis, ax.yaxis):  # metres, written in km
+        axis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
 fig.supxlabel("km east of the radar")
 fig.supylabel("km north of the radar")
 fig.tight_layout()

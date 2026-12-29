@@ -57,6 +57,8 @@ radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`con
   sizes or times a ratio compares.
 - **Show it.** Prefer a figure from the real data to a paragraph. Diagrams are SVG in
   `docs/_static/diagrams/`; plot colors are `#0A7FB0`, `#D9661A`, `#7C5CBF`, in that order.
+- **Plot radar maps with xarray**: `scan["DBZH"].plot(x="x", y="y", ...)`, not `ax.pcolormesh`. `x` and `y`
+  stay in metres; a tick formatter writes them in km.
 - The paper section describes **V1** (KVNX). Keep it apart from the V2 pages, and do not change its numbers
   unless the paper changes.
 - Do not promise that named versions (tags) are permanent until the maintainer confirms it.

@@ -124,11 +124,13 @@ import cmweather  # noqa: F401
 
 fig, axes = plt.subplots(1, 3, figsize=(12, 4.4), sharey=True, layout="constrained")
 for ax, scan in zip(axes, scans, strict=True):
-    image = ax.pcolormesh(
-        scan.x / 1000, scan.y / 1000, scan["DBZH"], cmap="ChaseSpectral", vmin=-10, vmax=70
+    image = scan["DBZH"].plot(
+        x="x", y="y", cmap="ChaseSpectral", vmin=-10, vmax=70, ax=ax, add_colorbar=False
     )
     ax.plot(0, 0, "k^", ms=6)
-    ax.set(xlim=(-80, 80), ylim=(-80, 80), aspect="equal")
+    ax.set(xlim=(-80_000, 80_000), ylim=(-80_000, 80_000), aspect="equal", xlabel="", ylabel="")
+    for axis in (ax.xaxis, ax.yaxis):  # metres, written in km
+        axis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
     ax.set_title(f"{scan.vcp_time.dt.strftime('%H:%M').item()} UTC")
 fig.colorbar(image, ax=axes, label="dBZ", shrink=0.8)
 fig.supxlabel("km east of the radar (triangle)")

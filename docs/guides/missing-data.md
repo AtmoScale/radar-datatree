@@ -128,12 +128,15 @@ place = (
     .xradar.georeference()
 )
 kinds = {"a value": "#0A7FB0", "below threshold": "#E2E8F0", "range folded": "#D9661A"}
-which = np.select([velocity == 0, velocity == 1], [1, 2], 0)
+which = place["VRADH"].copy(data=np.select([velocity == 0, velocity == 1], [1, 2], 0))
 
 fig, ax = plt.subplots(figsize=(6.4, 6))
-ax.pcolormesh(place.x / 1000, place.y / 1000, which, cmap=ListedColormap(list(kinds.values())), vmin=0, vmax=2)
+colors = ListedColormap(list(kinds.values()))
+which.plot(x="x", y="y", cmap=colors, vmin=0, vmax=2, ax=ax, add_colorbar=False)
+for axis in (ax.xaxis, ax.yaxis):  # metres, written in km
+    axis.set_major_formatter(lambda metres, _: f"{metres / 1000:g}")
 ax.set(aspect="equal", xlabel="km east of the radar", ylabel="km north of the radar")
-ax.set_title("Velocity at 0.5°, 10 August 2020, 20:22 UTC", loc="left")
+ax.set_title("Velocity at 0.5°, 10 August 2020, 20:22 UTC")
 ax.legend(
     handles=[Patch(color=color, label=name) for name, color in kinds.items()],
     loc="upper left", bbox_to_anchor=(1, 1), frameon=False,
