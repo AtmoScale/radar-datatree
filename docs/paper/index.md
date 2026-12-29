@@ -93,7 +93,7 @@ with $Z$ in mm⁶ m⁻³ and $R$ in mm h⁻¹.
 Rainfall of 20 May 2011 around KVNX, from notebook 4. The data of that day ends at about 15:48 UTC.
 ```
 
-**The test.** The same total for four periods, on a cluster of 30 workers in `us-east-1`:
+**The test.** The same total for four periods, on the same cluster of 20 `m7i.xlarge` machines in `us-east-1`:
 
 ```{code-cell} python
 ---
@@ -128,6 +128,15 @@ ax.spines[["top", "right", "bottom"]].set_visible(False)
 plt.show()
 ```
 
+| Period | Files | Size of the files | Time from files | Time from the dataset |
+|---|---|---|---|---|
+| 1 day | 320 | 3.2 GB | 8 min | about 4 s |
+| 7 days | 1,723 | 10.5 GB | 34 min | about 4 s |
+| 30 days | 6,462 | 32.9 GB | 1.9 h | about 6 s |
+| 6 months | 37,321 | 183.8 GB | 10 h | about 23 s |
+
+The last column is the time from files divided by the speedup.
+
 **The longer the period, the larger the gain.** With files, the work grows with every file. With the dataset, one selection reads only the lowest sweep of `DBZH`, in parallel.
 
 {doc}`Run it: notebook 4 </4.QPE-Scaling-Benchmark>`. It computes one day, and has the code for the longer periods.
@@ -154,7 +163,7 @@ A related point about views. The V1 dataset `KLOT-lowsweeps` and the V2 views ho
 
 What to keep in mind when you use these numbers:
 
-- **Times depend on the network.** The files are on Amazon S3 and the KVNX dataset is on the Open Storage Network, so the two workflows read from different places. Notebook 3 measures again each time it runs, and your ratio will be different.
+- **Times depend on the network.** In the paper, the computers, the files and the dataset for the rainfall test were all in the same Amazon region. The notebooks read a KVNX dataset on the Open Storage Network, so the two workflows read from different places. Notebook 3 measures again each time it runs, and your ratio will be different.
 - **The work of making the dataset is not counted.** It is done once, and all readers share it.
 - **A task that needs every sweep and variable gains less.** Both case studies read a small part of each volume.
 - **The rainfall is a simple estimate.** It uses one relation for all rain. It has no limit for hail, no correction for height or attenuation, and no comparison with gauges. Each scan has the same weight, the median time between scans, so gaps are not filled. It tests the access to the data, and is not a rainfall product.
