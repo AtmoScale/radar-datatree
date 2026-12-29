@@ -16,8 +16,8 @@ that moved — rather than every internal edit.
 
 ### Added
 
-- **Documentation for Radar DataTree V2.** The site is now in six parts: *Get started*, *Guides*,
-  *How it works*, *The paper*, *Reference* and *More*. The guides are short recipes that run against the public
+- **Documentation for Radar DataTree V2.** The site is now in seven parts: *Get started*, *Guides*,
+  *Machine learning*, *How it works*, *The paper*, *Reference* and *More*. The guides are short recipes that run against the public
   V2 dataset of KLOT each time the site is built.
 - [Stream the data, share the code](guides/stream-and-share.md): how to share a repeatable result
   without copying data.

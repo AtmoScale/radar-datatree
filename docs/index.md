@@ -60,7 +60,7 @@ Install the packages, open the dataset and plot a storm. It takes about five min
 Short recipes: find scans, choose the right sweep, follow a storm in time, share a result that others can repeat.
 ```
 
-```{grid-item-card} I want to train a model
+```{grid-item-card} I do machine learning
 :link: guides/machine-learning
 :link-type: doc
 
@@ -211,9 +211,15 @@ guides/moments
 guides/low-level-series
 guides/extra-cuts
 guides/missing-data
-guides/machine-learning
 guides/stream-and-share
 guides/performance
+```
+
+```{toctree}
+:hidden:
+:caption: Machine learning
+
+guides/machine-learning
 ```
 
 ```{toctree}

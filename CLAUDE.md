@@ -41,8 +41,9 @@ This is a documentation-focused repository. The actual library code under `src/r
 
 ## Documentation site
 
-`docs/` has six parts, in the toctrees of `docs/index.md`: *Get started* (installation, quickstart,
-radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`concepts/`), *The paper*
+`docs/` has seven parts, in the toctrees of `docs/index.md`: *Get started* (installation, quickstart,
+radar-basics), *Guides* (`guides/`, one question per page), *Machine learning*
+(`guides/machine-learning.md`), *How it works* (`concepts/`), *The paper*
 (`paper/` and notebooks 3 and 4), *Reference* (`reference/`) and *More* (tutorials, about).
 
 - New readers come first: *Get started* and the guides use plain words and short examples; detail goes
