@@ -9,6 +9,11 @@ kernelspec:
 
 You do not download a film every time you want to watch it: you stream it. Do the same here. **Keep the data in one place, connect to it, and read what you need.**
 
+```{image} /_static/diagrams/stream-one-dataset.svg
+:alt: Three people with three different copies, compared with three people who read one dataset with a named version
+:width: 100%
+```
+
 Please do not save your own copy of the data. A copy:
 
 - **breaks reproducibility.** Nobody can tell which data you used, or whether it was changed;
@@ -72,7 +77,7 @@ print("latest version:", repo.lookup_branch("main"))
 | the exact version that you have open now | note `session.snapshot_id`, then `repo.readonly_session(snapshot_id="…")` |
 
 ```{important}
-For a result that must last, use a **named version**. Versions without a name can be removed after some time.
+For a paper or a report, use a **named version** and write its name down. Versions without a name can be removed after some time.
 ```
 
 ## What to keep

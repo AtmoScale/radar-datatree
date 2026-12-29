@@ -43,4 +43,4 @@ In V1, facts such as "this sweep is a SAILS repeat" are attributes of a group, a
 
 ## The tutorials
 
-The [tutorial notebooks](/tutorials.md) use V1, because they reproduce published results made with it.
+The [tutorial notebooks](/tutorials.md) use V1, because they reproduce published results made with it. Two of them belong to {doc}`the paper </paper/index>`.

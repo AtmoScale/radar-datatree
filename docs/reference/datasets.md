@@ -27,6 +27,8 @@ storage = icechunk.s3_storage(
 | **KLOT**, lowest sweeps only | as above | `s3://nexrad-arco/KLOT-lowsweeps` | AWS `us-east-1` |
 | **KVNX**, Vance AFB, Oklahoma | April to September 2011 | `s3://nexrad-arco/KVNX` | Open Storage Network |
 
+KVNX is the radar of the {doc}`paper </paper/index>`. It has the V1 layout, and it is not in V2 yet.
+
 The Open Storage Network has a bucket with the same name, but it is another place. It needs its own address:
 
 ```python

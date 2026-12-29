@@ -50,6 +50,8 @@ The notebooks read the V1 datasets.
 
 ## Reproducing the paper
 
+[The paper](https://atmoscale.github.io/radar-datatree/paper/index.html) section of the documentation has the methods, results and limits of both case studies.
+
 [Notebook 3 — QVP Workflow Comparison](https://atmoscale.github.io/radar-datatree/3.QVP-Workflow-Comparison.html) is the laptop-runnable companion to *Ladino-Rincón et al.* (2026, submitted to *IEEE Transactions on Big Data*; earlier preprint: [arXiv:2510.24943](https://doi.org/10.48550/arXiv.2510.24943)). It reproduces Figure 4 of [Ryzhkov et al. (2016)](https://doi.org/10.1175/JTECH-D-15-0020.1) for the May 20 2011 KVNX MCS, computing the QVP via two paths in one notebook and asserting numerical equivalence between them.
 
 | Path | What it does | Wall-clock (laptop) |

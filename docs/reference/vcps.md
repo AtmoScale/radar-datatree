@@ -74,6 +74,39 @@ for name in patterns:
 pd.DataFrame(rows).set_index("pattern")
 ```
 
+## When each one was used
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code of this figure"
+  code_prompt_hide: "Hide the code of this figure"
+---
+
+import matplotlib.pyplot as plt
+
+months = pd.DataFrame(
+    {
+        name: pd.Series(1, index=radar[name]["vcp_time"].values).resample("MS").sum()
+        for name in patterns
+    }
+).fillna(0)
+share = 100 * months.div(months.sum(axis=1), axis=0)
+
+fig, ax = plt.subplots(figsize=(9, 4.2))
+image = ax.pcolormesh(
+    share.index, share.columns, share.where(share > 0).T, cmap="Blues", vmin=0, vmax=100
+)
+fig.colorbar(image, ax=ax, label="% of the volumes of the month", ticks=range(0, 101, 20))
+ax.invert_yaxis()
+ax.set_title("Scan patterns at KLOT, month by month", loc="left")
+ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+```
+
+The patterns themselves changed: in 2018 `VCP-35` and `VCP-215` took the place of `VCP-32`, `VCP-21` and `VCP-11`. A study of many years has to read several of them, or use a [view](/guides/low-level-series.md).
+
 `VCP-112` and `VCP-121` always have the extra Doppler sweeps, as regular sweeps.
 
 ## Sweeps of each pattern

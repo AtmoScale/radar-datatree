@@ -7,11 +7,13 @@ Goal: a new user can start in minutes, and an expert can find every detail. The 
 Kept on its own branch until V2 is fully released: `main` publishes the site. The docs stay on GitHub
 Pages: atmoscale.ai says what it is and why, the docs say how to use it, and each links to the other.
 
-- [x] New structure: Get started, Guides, How it works, Reference, More
+- [x] New structure: Get started, Guides, How it works, The paper, Reference, More
 - [x] Every example reads the public V2 dataset and runs in the docs build
 - [x] V1 to V2 page
 - [x] Simpler home page and styles; one search box
 - [x] `icechunk` 2.5 and `rustytree-xarray` 0.9 in `pyproject.toml`, `uv.lock`, `environment.yml` and the Colab cells
+- [x] The paper has its own section, with methods, results, limits and references
+- [x] Equations and sources (`concepts/measurements.md`), and figures from the real data on the main pages
 - [x] README, changelog and CLAUDE.md
 - [x] Existing page addresses unchanged
 - [ ] Before the release: update the end date of V2 and "not live yet", then open the pull request

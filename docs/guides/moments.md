@@ -127,5 +127,6 @@ The dataset keeps the velocity as the radar gave it. Correct it with a dealiasin
 
 ## Go deeper
 
+- Why velocity has a limit, with the equations: {doc}`/concepts/measurements`
 - A second Doppler sweep that helps against aliasing: {doc}`extra-cuts`
 - Angles and roles in the other patterns: {doc}`/reference/vcps`

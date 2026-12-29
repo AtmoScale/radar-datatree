@@ -10,6 +10,11 @@ So radar data is usually kept as one file per volume. That is easy to write, but
 
 ## The idea
 
+```{image} /_static/diagrams/files-to-tree.svg
+:alt: Radar files of two scan patterns, mixed in time, become one tree with a branch for each pattern and a time axis
+:width: 100%
+```
+
 Two scans of the *same sweep of the same pattern* do have the same shape. Put them one after another and you get a clean array with a time axis:
 
 ```
@@ -82,10 +87,11 @@ Without it, `georeference()` does not know where the radar is.
 
 ## Relation to the standards
 
-The names and the structure of a volume come from WMO FM 301 and CfRadial 2.1, and the attributes follow the [CF conventions](https://cfconventions.org/). The time axis across volumes, the extra groups and the labels are additions, so the dataset is **not** an FM 301 or CfRadial file, and does not claim to be. [What is FM-301?](https://atmoscale.ai/insights/fm-301-weather-radar-standard.html) introduces the standard.
+The names and the structure of a volume come from WMO FM 301, the radar profile of the [WMO Manual on Codes](https://ams.confex.com/ams/40RADAR/webprogram/Paper426023.html), and from CfRadial 2.1, and the attributes follow the [CF conventions](https://cfconventions.org/). The time axis across volumes, the extra groups and the labels are additions, so the dataset is **not** an FM 301 or CfRadial file, and does not claim to be. [What is FM-301?](https://atmoscale.ai/insights/fm-301-weather-radar-standard.html) introduces the standard.
 
 ## Go deeper
 
 - The storage below the tree: {doc}`storage`
 - Every group, with its shape: {doc}`/reference/tree`
-- The research behind it: {ref}`citation`
+- What the numbers mean, with the equations: {doc}`measurements`
+- The research behind it: {doc}`/paper/index`

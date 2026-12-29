@@ -107,6 +107,40 @@ pd.Series(
 ).map("{:.0%}".format).to_frame("gates")
 ```
 
+On a map, the difference is clear. The range-folded gates are inside the storm, where there certainly was something to measure. The ring begins at 162 km, the `unambiguous_range` of this sweep. Echoes from just beyond it arrive together with the strong echoes near the radar from the next pulse:
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code of this figure"
+  code_prompt_hide: "Hide the code of this figure"
+---
+
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
+
+place = (
+    radar["VCP-212/sweep_1"]
+    .to_dataset(inherit="all_coords")
+    .sel(vcp_time="2020-08-10T20:20", method="nearest")
+    .xradar.georeference()
+)
+kinds = {"a value": "#0A7FB0", "below threshold": "#E2E8F0", "range folded": "#D9661A"}
+which = np.select([velocity == 0, velocity == 1], [1, 2], 0)
+
+fig, ax = plt.subplots(figsize=(6.4, 6))
+ax.pcolormesh(place.x / 1000, place.y / 1000, which, cmap=ListedColormap(list(kinds.values())), vmin=0, vmax=2)
+ax.set(aspect="equal", xlabel="km east of the radar", ylabel="km north of the radar")
+ax.set_title("Velocity at 0.5°, 10 August 2020, 20:22 UTC", loc="left")
+ax.legend(
+    handles=[Patch(color=color, label=name) for name, color in kinds.items()],
+    loc="upper left", bbox_to_anchor=(1, 1), frameon=False,
+)
+plt.show()
+```
+
 ```{tip}
 This matters for averages. If you count NaN as zero rain, use only the gates with code 0.
 ```
@@ -116,4 +150,5 @@ A ray that the radar did not send also has code 0. Those have no `time`: `sweep[
 ## Go deeper
 
 - All codes: {doc}`/reference/codes`
+- Why a radar has range folding: {doc}`/concepts/measurements`
 - How values are stored: {doc}`/concepts/storage`

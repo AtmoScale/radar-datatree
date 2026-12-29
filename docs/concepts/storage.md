@@ -14,6 +14,11 @@ There is no server between you and the data. Your computer reads the pieces it n
 
 ## Chunks and shards
 
+```{image} /_static/diagrams/storage.svg
+:alt: Chunks are grouped in shards by scan pattern, and a view holds only references to the same chunks in order of time
+:width: 100%
+```
+
 The smallest piece, a **chunk**, is one moment of one scan: `(1, 720, 1832)` for `VCP-212/sweep_0`. This is why reading one gate costs the same as reading its whole scan.
 
 One object in S3 for each chunk would be hundreds of millions of objects. So 288 chunks, about a day of scans, go together in one **shard**, with an index inside. A reader can still take one chunk out of the shard without reading the rest.
@@ -65,3 +70,5 @@ Transferred size
 : What your query reads. This is the one you feel: about 1 MB or less for a moment of one scan.
 
 You can work with this dataset on a laptop because of the last one, not because the laptop could hold the first.
+
+The gain is **selective access**, not compression. {ref}`paper-data-moved` has a measured example, and says which sizes it compares.

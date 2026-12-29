@@ -71,6 +71,26 @@ times = volumes.index.to_series().groupby(volumes["pattern"])
 times.agg(["size", "min", "max"]).set_axis(["volumes", "first", "last"], axis=1)
 ```
 
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code of this figure"
+  code_prompt_hide: "Hide the code of this figure"
+---
+
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(9, 2.2))
+ax.plot(volumes.index, volumes["pattern"], "|", color="#0A7FB0", ms=16, mew=1.2)
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b\n%H:%M"))
+ax.set_title("One mark for each volume, 20 to 21 June 2021 (UTC)", loc="left")
+ax.margins(y=0.4)
+ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+```
+
 ## The volume nearest to a time
 
 ```{code-cell} python
@@ -79,7 +99,43 @@ nearest = volumes.iloc[abs(volumes.index - wanted).argmin()]
 print(nearest["pattern"], nearest.name)
 ```
 
-Use both to read the scan: `radar[f"{nearest['pattern']}/sweep_0"]`, then `.sel(vcp_time=nearest.name)`.
+The pattern and the time are all you need to read the scan:
+
+```{code-cell} python
+def low_scan(volume):
+    """The lowest reflectivity scan of one row of the table."""
+    sweep = radar[f"{volume['pattern']}/sweep_0"].to_dataset(inherit="all_coords")
+    return sweep[["DBZH"]].sel(vcp_time=volume.name).xradar.georeference()
+
+
+hours = pd.to_datetime(["2021-06-21T03:30", "2021-06-21T04:00", "2021-06-21T04:30"])
+scans = [low_scan(volumes.iloc[abs(volumes.index - hour).argmin()]) for hour in hours]
+```
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code of this figure"
+  code_prompt_hide: "Hide the code of this figure"
+---
+
+import cmweather  # noqa: F401
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 4.4), sharey=True, layout="constrained")
+for ax, scan in zip(axes, scans, strict=True):
+    image = ax.pcolormesh(
+        scan.x / 1000, scan.y / 1000, scan["DBZH"], cmap="ChaseSpectral", vmin=-10, vmax=70
+    )
+    ax.plot(0, 0, "k^", ms=6)
+    ax.set(xlim=(-80, 80), ylim=(-80, 80), aspect="equal")
+    ax.set_title(f"{scan.vcp_time.dt.strftime('%H:%M').item()} UTC")
+fig.colorbar(image, ax=axes, label="dBZ", shrink=0.8)
+fig.supxlabel("km east of the radar (triangle)")
+axes[0].set_ylabel("km north of the radar")
+plt.show()
+```
+
 
 ## By what the radar was doing
 

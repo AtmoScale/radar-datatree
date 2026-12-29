@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 402" role="img" aria-label="Chunks are grouped in shards by scan pattern, and a view holds only references to the same chunks in order of time">
+<title>Chunks are grouped in shards by scan pattern, and a view holds only references to the same chunks in order of time</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5C6E"/></marker></defs>
+<rect x="1" y="1" width="898" height="400" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="28" y="38" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">By pattern: the data</text>
+<text x="28" y="60" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">One square is one chunk: one moment of one scan. A shard is one object in S3 with up to 288 chunks.</text>
+<text x="28" y="118" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">VCP-35/sweep_0</text>
+<rect x="200" y="82" width="276" height="58" rx="8" fill="#F6FAFC" stroke="#4A5C6E" stroke-width="1.5" />
+<rect x="212" y="91" width="40" height="40" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2" />
+<text x="232" y="116" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="264" y="91" width="40" height="40" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2" />
+<text x="284" y="116" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">2</text>
+<rect x="316" y="91" width="40" height="40" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2" />
+<text x="336" y="116" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">3</text>
+<rect x="368" y="91" width="40" height="40" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2" />
+<text x="388" y="116" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">8</text>
+<rect x="420" y="91" width="40" height="40" rx="4" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="2" />
+<text x="440" y="116" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">9</text>
+<text x="28" y="194" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">VCP-212/sweep_0</text>
+<rect x="200" y="158" width="276" height="58" rx="8" fill="#F6FAFC" stroke="#4A5C6E" stroke-width="1.5" />
+<rect x="212" y="167" width="40" height="40" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2" />
+<text x="232" y="192" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">4</text>
+<rect x="264" y="167" width="40" height="40" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2" />
+<text x="284" y="192" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">5</text>
+<rect x="316" y="167" width="40" height="40" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2" />
+<text x="336" y="192" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">6</text>
+<rect x="368" y="167" width="40" height="40" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2" />
+<text x="388" y="192" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">7</text>
+<rect x="420" y="167" width="40" height="40" rx="4" fill="#D9661A22" stroke="#D9661A" stroke-width="2" />
+<text x="440" y="192" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">10</text>
+<text x="500" y="116" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">shard</text>
+<text x="500" y="192" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">shard</text>
+<text x="28" y="268" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">By time: a view</text>
+<text x="28" y="290" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">No new data. Each place holds the address of a chunk that is already above.</text>
+<text x="28" y="346" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">views/sweep_0</text>
+<rect x="212" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#0A7FB0" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="232" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="264" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#0A7FB0" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="284" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">2</text>
+<rect x="316" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#0A7FB0" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="336" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">3</text>
+<rect x="368" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#D9661A" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="388" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">4</text>
+<rect x="420" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#D9661A" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="440" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">5</text>
+<rect x="472" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#D9661A" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="492" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">6</text>
+<rect x="524" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#D9661A" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="544" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">7</text>
+<rect x="576" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#0A7FB0" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="596" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">8</text>
+<rect x="628" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#0A7FB0" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="648" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">9</text>
+<rect x="680" y="320" width="40" height="40" rx="4" fill="#fff" stroke="#D9661A" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="700" y="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">10</text>
+<line x1="212" y1="380" x2="728" y2="380" stroke="#4A5C6E" stroke-width="2" marker-end="url(#a)"/>
+<text x="740" y="385" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">scan_time</text>
+</svg>

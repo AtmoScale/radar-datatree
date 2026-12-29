@@ -41,9 +41,9 @@ This is a documentation-focused repository. The actual library code under `src/r
 
 ## Documentation site
 
-`docs/` has five parts, in the toctrees of `docs/index.md`: *Get started* (installation, quickstart,
-radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`concepts/`), *Reference*
-(`reference/`) and *More* (tutorials, about).
+`docs/` has six parts, in the toctrees of `docs/index.md`: *Get started* (installation, quickstart,
+radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`concepts/`), *The paper*
+(`paper/` and notebooks 3 and 4), *Reference* (`reference/`) and *More* (tutorials, about).
 
 - New readers come first: *Get started* and the guides use plain words and short examples; detail goes
   to `concepts/` and `reference/`.
@@ -52,6 +52,14 @@ radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`con
 - Say **dataset**, never *archive*, for what we publish (`nexrad-arco`). Published titles keep their words.
 - **Stream, never copy.** Do not show readers how to save or download the data; one shared dataset plus a
   named version is what makes results repeatable (`guides/stream-and-share.md`).
+- **Easy to follow, with full scientific rigor.** Equations, limits and references live in
+  `concepts/measurements.md` and `paper/index.md`. Give a source for each scientific claim, and say which
+  sizes or times a ratio compares.
+- **Show it.** Prefer a figure from the real data to a paragraph. Diagrams are SVG in
+  `docs/_static/diagrams/`; plot colors are `#0A7FB0`, `#D9661A`, `#7C5CBF`, in that order.
+- The paper section describes **V1** (KVNX). Keep it apart from the V2 pages, and do not change its numbers
+  unless the paper changes.
+- Do not promise that named versions (tags) are permanent until the maintainer confirms it.
 - The docs say *how to use it*; atmoscale.ai says *what it is and why*. Link there, do not repeat it.
 - Keep the addresses of existing pages (`quickstart`, `glossary`, `about`, …): the notebooks and other
   sites link to them.

@@ -10,7 +10,7 @@ Radar DataTree is an open-source project by [AtmoScale](https://atmoscale.ai), u
 (citation)=
 ## Cite
 
-If you use Radar DataTree in your work, please cite:
+{doc}`/paper/index` explains the research and its results. If you use Radar DataTree in your work, please cite:
 
 > Ladino-Rincón, A., et al. (2026). *Radar DataTree: A Cloud-Native AI-Ready Data Model for Accessible, Time-Aware Weather Radar Datasets.* Submitted to *IEEE Transactions on Big Data*.
 

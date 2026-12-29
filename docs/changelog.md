@@ -16,11 +16,16 @@ that moved — rather than every internal edit.
 
 ### Added
 
-- **Documentation for Radar DataTree V2.** The site is now in five parts: *Get started*, *Guides*,
-  *How it works*, *Reference* and *More*. The guides are short recipes that run against the public
+- **Documentation for Radar DataTree V2.** The site is now in six parts: *Get started*, *Guides*,
+  *How it works*, *The paper*, *Reference* and *More*. The guides are short recipes that run against the public
   V2 dataset of KLOT each time the site is built.
 - [Stream the data, share the code](guides/stream-and-share.md): how to share a repeatable result
   without copying data.
+- [The paper](paper/index.md) has its own section: the two case studies with their methods, results,
+  limits and references. Notebooks 3 and 4 are now under it; their addresses are the same.
+- [What the numbers mean](concepts/measurements.md): the equations, limits and sources of each variable.
+- More figures made from the data: scan patterns over 15 years, one volume sweep by sweep, a map of
+  missing data, and diagrams of the tree, the storage and the views.
 - [From V1 to V2](concepts/v1-to-v2.md) says which dataset to use and what to change in your code.
 - Links to the AtmoScale website: benchmarks, the FM-301 standard and Radar DataTree in plain language.
 

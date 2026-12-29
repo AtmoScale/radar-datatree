@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 362" role="img" aria-label="Radar files of two scan patterns, mixed in time, become one tree with a branch for each pattern and a time axis">
+<title>Radar files of two scan patterns, mixed in time, become one tree with a branch for each pattern and a time axis</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5C6E"/></marker></defs>
+<rect x="1" y="1" width="898" height="360" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="28" y="38" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">Files: one for each volume</text>
+<text x="28" y="60" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">in order of time, all patterns mixed</text>
+<path d="M28 84h28l14 14v54h-42z" fill="#fff" stroke="#0A7FB0" stroke-width="2"/>
+<path d="M56 84v14h14" fill="none" stroke="#0A7FB0" stroke-width="2"/>
+<text x="49" y="131" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">35</text>
+<path d="M84 84h28l14 14v54h-42z" fill="#fff" stroke="#0A7FB0" stroke-width="2"/>
+<path d="M112 84v14h14" fill="none" stroke="#0A7FB0" stroke-width="2"/>
+<text x="105" y="131" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">35</text>
+<path d="M140 84h28l14 14v54h-42z" fill="#fff" stroke="#0A7FB0" stroke-width="2"/>
+<path d="M168 84v14h14" fill="none" stroke="#0A7FB0" stroke-width="2"/>
+<text x="161" y="131" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">35</text>
+<path d="M196 84h28l14 14v54h-42z" fill="#fff" stroke="#D9661A" stroke-width="2"/>
+<path d="M224 84v14h14" fill="none" stroke="#D9661A" stroke-width="2"/>
+<text x="217" y="131" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">212</text>
+<path d="M252 84h28l14 14v54h-42z" fill="#fff" stroke="#D9661A" stroke-width="2"/>
+<path d="M280 84v14h14" fill="none" stroke="#D9661A" stroke-width="2"/>
+<text x="273" y="131" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">212</text>
+<path d="M28 176h28l14 14v54h-42z" fill="#fff" stroke="#D9661A" stroke-width="2"/>
+<path d="M56 176v14h14" fill="none" stroke="#D9661A" stroke-width="2"/>
+<text x="49" y="223" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">212</text>
+<path d="M84 176h28l14 14v54h-42z" fill="#fff" stroke="#D9661A" stroke-width="2"/>
+<path d="M112 176v14h14" fill="none" stroke="#D9661A" stroke-width="2"/>
+<text x="105" y="223" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">212</text>
+<path d="M140 176h28l14 14v54h-42z" fill="#fff" stroke="#0A7FB0" stroke-width="2"/>
+<path d="M168 176v14h14" fill="none" stroke="#0A7FB0" stroke-width="2"/>
+<text x="161" y="223" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">35</text>
+<path d="M196 176h28l14 14v54h-42z" fill="#fff" stroke="#0A7FB0" stroke-width="2"/>
+<path d="M224 176v14h14" fill="none" stroke="#0A7FB0" stroke-width="2"/>
+<text x="217" y="223" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0A7FB0" text-anchor="middle" font-weight="bold">35</text>
+<path d="M252 176h28l14 14v54h-42z" fill="#fff" stroke="#D9661A" stroke-width="2"/>
+<path d="M280 176v14h14" fill="none" stroke="#D9661A" stroke-width="2"/>
+<text x="273" y="223" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#D9661A" text-anchor="middle" font-weight="bold">212</text>
+<text x="28" y="286" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">To study a storm: find them,</text>
+<text x="28" y="305" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">download them, decode them all.</text>
+<line x1="322" y1="165" x2="386" y2="165" stroke="#4A5C6E" stroke-width="2" marker-end="url(#a)"/>
+<text x="410" y="38" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0F2F4D" text-anchor="start" font-weight="bold">Radar DataTree: one tree</text>
+<text x="410" y="60" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">the same scans, sorted by pattern and sweep, with a time axis</text>
+<rect x="410" y="84" width="96" height="34" rx="6" fill="#0A7FB0" stroke="#0A7FB0" stroke-width="1.5" />
+<text x="458" y="106" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">VCP-35</text>
+<path d="M506 101H524V101H540" fill="none" stroke="#4A5C6E" stroke-width="1.5"/>
+<text x="546" y="106" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">sweep_0</text>
+<rect x="640" y="90" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="666" y="90" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="692" y="90" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="718" y="90" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="744" y="90" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<line x1="774" y1="101" x2="870" y2="101" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M506 101H524V139H540" fill="none" stroke="#4A5C6E" stroke-width="1.5"/>
+<text x="546" y="144" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">sweep_1</text>
+<rect x="640" y="128" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="666" y="128" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="692" y="128" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="718" y="128" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="744" y="128" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<line x1="774" y1="139" x2="870" y2="139" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M506 101H524V177H540" fill="none" stroke="#4A5C6E" stroke-width="1.5"/>
+<text x="546" y="182" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">  …</text>
+<rect x="640" y="166" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="666" y="166" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="692" y="166" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="718" y="166" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<rect x="744" y="166" width="22" height="22" rx="3" fill="#0A7FB022" stroke="#0A7FB0" stroke-width="1.5" />
+<line x1="774" y1="177" x2="870" y2="177" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="410" y="210" width="96" height="34" rx="6" fill="#D9661A" stroke="#D9661A" stroke-width="1.5" />
+<text x="458" y="232" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">VCP-212</text>
+<path d="M506 227H524V227H540" fill="none" stroke="#4A5C6E" stroke-width="1.5"/>
+<text x="546" y="232" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">sweep_0</text>
+<rect x="640" y="216" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="666" y="216" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="692" y="216" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="718" y="216" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="744" y="216" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<line x1="774" y1="227" x2="870" y2="227" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M506 227H524V265H540" fill="none" stroke="#4A5C6E" stroke-width="1.5"/>
+<text x="546" y="270" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">sweep_1</text>
+<rect x="640" y="254" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="666" y="254" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="692" y="254" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="718" y="254" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="744" y="254" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<line x1="774" y1="265" x2="870" y2="265" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M506 227H524V303H540" fill="none" stroke="#4A5C6E" stroke-width="1.5"/>
+<text x="546" y="308" font-family="Menlo, Consolas, monospace" font-size="14" fill="#0F2F4D" text-anchor="start" font-weight="normal">  …</text>
+<rect x="640" y="292" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="666" y="292" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="692" y="292" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="718" y="292" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<rect x="744" y="292" width="22" height="22" rx="3" fill="#D9661A22" stroke="#D9661A" stroke-width="1.5" />
+<line x1="774" y1="303" x2="870" y2="303" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 4"/>
+<line x1="640" y1="324" x2="870" y2="324" stroke="#4A5C6E" stroke-width="2" marker-end="url(#a)"/>
+<text x="640" y="344" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#4A5C6E" text-anchor="start" font-weight="normal">vcp_time: one step for each volume</text>
+</svg>

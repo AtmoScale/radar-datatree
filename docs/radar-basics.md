@@ -94,4 +94,7 @@ In severe weather, waiting five minutes for the next low sweep is too long. The 
 
 All times are in **UTC**. Chicago is 6 hours behind in winter and 5 in summer.
 
-Every term is in the {doc}`glossary`.
+## Go deeper
+
+- The equations, the limits and the sources: {doc}`concepts/measurements`
+- Every term: {doc}`glossary`

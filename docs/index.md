@@ -65,7 +65,45 @@ Why the data is a tree, how it is stored, and a full reference of every variable
 ```
 ````
 
+## See what it does
+
+````{grid} 1 1 3 3
+:gutter: 3
+
+```{grid-item-card} The paper
+:link: paper/index
+:link-type: doc
+:img-top: /_static/figures/paper-qvp.png
+:img-alt: Four profiles of a storm, height against time
+
+A storm in profile in 6.5 seconds instead of 5 minutes, and six months of rainfall. Methods, results and limits.
+```
+
+```{grid-item-card} Six moments of one storm
+:link: guides/moments
+:link-type: doc
+:img-top: /_static/figures/six-moments.png
+:img-alt: Six moments of one storm: reflectivity, polarimetric variables, velocity and spectrum width
+
+What a radar measures, and which sweep to use for each measurement.
+```
+
+```{grid-item-card} What the numbers mean
+:link: concepts/measurements
+:link-type: doc
+:img-top: /_static/figures/aliasing.png
+:img-alt: Velocity along one ray, with and without aliasing
+
+The equations and the limits behind the data, checked with real scans.
+```
+````
+
 ## What is it?
+
+```{image} /_static/diagrams/files-to-tree.svg
+:alt: Radar files of two scan patterns, mixed in time, become one tree with a branch for each pattern and a time axis
+:width: 100%
+```
 
 Weather radars save one file for each scan of the sky, every few minutes, for years. The files are public, but to study a storm you first have to find them, download them and decode them one by one.
 
@@ -108,8 +146,18 @@ guides/performance
 :caption: How it works
 
 concepts/data-model
+concepts/measurements
 concepts/storage
 concepts/v1-to-v2
+```
+
+```{toctree}
+:hidden:
+:caption: The paper
+
+paper/index
+Case study 1: a storm in profile <3.QVP-Workflow-Comparison>
+Case study 2: rainfall <4.QPE-Scaling-Benchmark>
 ```
 
 ```{toctree}

@@ -206,7 +206,7 @@ html[data-theme="dark"] .bd-content .sd-card .sd-card-title {
  * 5. Code blocks
  * ============================================================ */
 
-.bd-content div[class*="highlight"],
+.bd-content div[class*="highlight"]:not(.math),
 .bd-content pre {
   border-radius: 0.75rem;
   border: 1px solid var(--rdt-border);
@@ -363,4 +363,17 @@ img.logo__image {
 
 .bd-article-container {
   max-width: clamp(60rem, 90vw, 100rem);
+}
+
+/* Diagrams: room before the text that follows */
+.bd-content img[src*="diagrams/"],
+.bd-content img[src$=".svg"] {
+  margin: 0.5rem 0 1.25rem;
+}
+
+/* Equations: scroll inside the page on a phone */
+.bd-content div.math {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 1rem 0 1.25rem;
 }
