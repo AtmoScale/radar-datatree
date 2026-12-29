@@ -1,15 +1,37 @@
 # Installation
 
-Get **radar-datatree** running locally in two minutes.
+You need **Python 3.12 or later** and an internet connection. You do not need an AWS account.
 
-## Prerequisites
+`````{tab-set}
 
-- **Python ≥ 3.12** — required by `xarray ≥ 2026.12` and the rest of the stack.
-- **Network access** to `s3://nexrad-arco` on AWS `us-east-1` (anonymous reads — no AWS credentials needed).
+````{tab-item} pip
+```bash
+pip install "icechunk>=2.5,<2.6" "rustytree-xarray>=0.9" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" matplotlib cmweather
+```
+````
 
-## Install
+````{tab-item} uv
+```bash
+uv init my-radar-project && cd my-radar-project
+uv add "icechunk>=2.5,<2.6" "rustytree-xarray>=0.9" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" matplotlib cmweather
+```
+````
 
-We recommend [**uv**](https://docs.astral.sh/uv/), a fast Python package manager: it installs the exact versions the tutorials are tested against, from the repo's lockfile. Conda is supported as an alternative; it resolves `environment.yml` fresh, so a few versions can differ from the tested set.
+````{tab-item} Google Colab
+Run this in the first cell of a new notebook:
+
+```python
+%pip install -q "icechunk>=2.5,<2.6" "rustytree-xarray>=0.9" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" cmweather
+```
+````
+
+`````
+
+Now go to the {doc}`quickstart`. If its first step prints the radar's name, everything works.
+
+## To run the tutorial notebooks
+
+The [tutorials](tutorials.md) use a few more packages. Clone the repository to get the versions they are tested with:
 
 `````{tab-set}
 
@@ -34,26 +56,24 @@ jupyter lab notebooks/
 
 `````
 
-No multi-gigabyte downloads required — data streams directly from the cloud.
+## What each package does
 
-## Verify your install
+| Package | Why you need it |
+|---|---|
+| `xarray` | the `DataTree` you work with |
+| `icechunk` | connects to the dataset |
+| `rustytree-xarray` | opens the tree fast (`engine="rustytree"`) |
+| `zarr` | the storage format |
+| `xradar` | turns angles and distances into map positions |
+| `matplotlib`, `cmweather` | plots, and color maps made for radar |
 
-Run the {doc}`Quickstart <quickstart>` snippet in a Python session (or a fresh notebook cell). If it prints a list of `VCP-*` nodes, your install is healthy — every dependency loaded, anonymous S3 reads work, and you're already streaming from the public archive. Then jump straight into {doc}`Notebook 1 <1.NEXRAD-KLOT-Demo>` to open the archive and plot your first scan.
+## If something fails
 
-## What got installed
+`wrong msgpack marker` or `array had incorrect length`
+: `icechunk` and `rustytree-xarray` do not match. Install both again with the versions above.
 
-```{dropdown} Core radar-datatree stack
-:color: info
-:icon: package
+`unrecognized engine 'rustytree'`
+: `rustytree-xarray` is not in the Python that is running. In a notebook, check that the kernel is the environment where you installed it.
 
-| Package | Version | Why it matters |
-|---|---|---|
-| **xarray** | `≥ 2026.12` | Hierarchical `DataTree` data model. |
-| **xradar** | `≥ 0.12` | Radar-specific I/O on top of xarray (CfRadial, NEXRAD Level II readers, QC). |
-| **zarr** | `≥ 3.1.2` | Cloud-optimized chunked storage; required for the v3 spec used in `nexrad-arco`. |
-| **icechunk** | `≥ 2.4.1, < 2.5` | ACID-compliant transactional layer over Zarr — opens the archive as a versioned repo. |
-| **rustytree-xarray** | `≥ 0.6` | Rust-backed `DataTree` backend (`engine="rustytree"`); ~10× faster than `engine="zarr"` on icechunk repos served from object storage. |
-| **s3fs** | `≥ 2025.5.1` | Anonymous S3 reads against the AWS Open Data bucket. |
-
-Full dependency tree (including visualization extras for individual tutorials) lives in [`pyproject.toml`](https://github.com/AtmoScale/radar-datatree/blob/main/pyproject.toml).
-```
+The connection hangs or is refused
+: Your network may block Amazon S3. The data is at `nexrad-arco.s3.amazonaws.com`, port 443.

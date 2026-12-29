@@ -1,0 +1,119 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Understand missing data
+
+A NaN can mean that there was no rain, that the radar could not tell, or that there was no scan at all. The dataset keeps them apart.
+
+| Question | Look at |
+|---|---|
+| Is there a scan here? | `scan_kind` |
+| Is the volume complete? | `volume_status` of the pattern |
+| Why is this gate NaN? | the stored codes, below |
+
+```{code-cell} python
+---
+tags: [hide-input]
+mystnb:
+  code_prompt_show: "Show the code that opens the dataset"
+  code_prompt_hide: "Hide the code that opens the dataset"
+---
+
+import warnings
+
+import icechunk
+import numpy as np
+import pandas as pd
+import xarray as xr
+import xradar  # adds .xradar to xarray objects
+
+# Two harmless warnings, about empty gates and about plots of round data.
+warnings.filterwarnings("ignore", message=".*(multiple fill values|cell centers)")
+
+storage = icechunk.s3_storage(
+    bucket="nexrad-arco",
+    prefix="v2/materialized/KLOT",
+    region="us-east-1",
+    anonymous=True,
+)
+session = icechunk.Repository.open(storage).readonly_session("main")
+radar = xr.open_datatree(
+    session.store, engine="rustytree", chunks=None, lazy_indexes=True
+)
+```
+
+## Is there a scan?
+
+Do not test for NaN: on a clear day a good scan is almost all NaN. Use `scan_kind`:
+
+```{code-cell} python
+top = radar["VCP-212/sweep_16"].to_dataset()  # 19.5°, the highest
+top = top.sel(vcp_time=slice("2020-08-10T19:00", "2020-08-10T23:30"))
+kind = top["scan_kind"].load()
+
+names = dict(
+    zip(kind.attrs["flag_values"], kind.attrs["flag_meanings"].split(), strict=True)
+)
+kind.to_series().map(names).value_counts().to_frame("volumes")
+```
+
+Before and after the storm the radar skipped the highest angle, because there was nothing up there to see. This is **AVSET**, and nothing is wrong.
+
+| `scan_kind` | A scan? | Meaning |
+|---|---|---|
+| `regular` | yes | a sweep of the pattern |
+| `sails`, `mrle` | yes | an extra sweep |
+| `not_scanned` | no | this volume did not plan it |
+| `avset` | no | the radar ended the volume early, on purpose |
+| `missing` | no | it was planned, but it is lost or damaged in the source file |
+
+To keep only real scans:
+
+```{code-cell} python
+real = top.isel(vcp_time=np.isin(kind, [1, 2, 3]))
+print(real.sizes["vcp_time"], "of", top.sizes["vcp_time"])
+```
+
+## Why is a gate NaN?
+
+There are two reasons in the source data, and xarray shows both as NaN:
+
+- **below threshold** (code 0): no echo strong enough. For rain, this is a real "nothing here";
+- **range folded** (code 1): there was an echo, but the radar could not tell from how far. This is *not* "nothing here".
+
+To see which, open the dataset without decoding:
+
+```{code-cell} python
+codes = xr.open_datatree(
+    session.store,
+    engine="rustytree",
+    chunks=None,
+    lazy_indexes=True,
+    mask_and_scale=False,
+)
+velocity = codes["VCP-212/sweep_1/VRADH"]
+velocity = velocity.sel(vcp_time="2020-08-10T20:20", method="nearest").load()
+
+pd.Series(
+    {
+        "a value": float((velocity > 1).mean()),
+        "below threshold": float((velocity == 0).mean()),
+        "range folded": float((velocity == 1).mean()),
+    }
+).map("{:.0%}".format).to_frame("gates")
+```
+
+```{tip}
+This matters for averages. If you count NaN as zero rain, use only the gates with code 0.
+```
+
+A ray that the radar did not send also has code 0. Those have no `time`: `sweep["time"].isnull()`.
+
+## Go deeper
+
+- All codes: {doc}`/reference/codes`
+- How values are stored: {doc}`/concepts/storage`

@@ -6,7 +6,7 @@ Thanks for your interest in `radar-datatree` — the open-source on-ramp to the 
 
 - **Bug reports & questions** — open a [GitHub issue](https://github.com/AtmoScale/radar-datatree/issues). For radar-domain questions, please share the radar site, time window, and notebook involved.
 - **Improvements to tutorials** — PRs that make notebooks clearer, add missing context, or improve plots are appreciated.
-- **New examples** — if you've built a useful workflow on top of the `nexrad-arco` archive, propose it as a new notebook via an issue first.
+- **New examples** — if you've built a useful workflow on top of the `nexrad-arco` dataset, propose it as a new notebook via an issue first.
 - **Documentation** — typo fixes, glossary additions, and clarifying prose all welcome.
 
 ## Development setup

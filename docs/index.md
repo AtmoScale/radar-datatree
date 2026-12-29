@@ -1,120 +1,131 @@
-# radar-datatree
+# Radar DataTree
 
-::::{div} rdt-hero
+:::::{div} rdt-hero
+::::{grid} 1 1 2 2
+:gutter: 4
 
-```{image} /_static/logo-banner.png
-:alt: radar-datatree — Cloud-native, time-aware weather radar datasets
-:class: only-light rdt-hero-banner
+:::{grid-item}
+:class: rdt-hero-text
+
+{.rdt-hero-lead}
+Years of weather radar data in one dataset.
+
+No files to find, download or decode. Choose a time, and read only the scan you need, straight from the cloud.
+
+```{button-ref} quickstart
+:ref-type: doc
+:color: primary
+
+Plot your first scan
 ```
+```{button-ref} radar-basics
+:ref-type: doc
+:color: primary
+:outline:
 
-```{image} /_static/logo-banner-dark.png
-:alt: radar-datatree — Cloud-native, time-aware weather radar datasets
-:class: only-dark rdt-hero-banner
+New to radar data?
 ```
-
-:::{div} rdt-tagline
-Query decades of weather radar straight from object storage. An open-source project by [AtmoScale](https://atmoscale.ai).
 :::
 
-::::
-
-```{epigraph}
-**The problem isn't NEXRAD data. It's the infrastructure around it.**
-
-Open the full archive in five lines of Python — no bulk downloads, no file-by-file decoding, no manual archive assembly.
+:::{grid-item}
+```{image} /_static/derecho-2020-08-10.png
+:alt: Radar reflectivity of the August 2020 Midwest derecho as its leading edge approaches Chicago
 ```
 
-<div class="rdt-highlights">
-  <a class="rdt-highlight rdt-highlight--speed" href="3.QVP-Workflow-Comparison.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
-    <strong>Hours &rarr; seconds</strong>
-    <span>Preparation collapses into analysis. The benchmark measures the gap on your machine.</span>
-  </a>
-  <a class="rdt-highlight rdt-highlight--open" href="about.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 7 4 12 9 17"></polyline><polyline points="15 7 20 12 15 17"></polyline></svg>
-    <strong>Open formats</strong>
-    <span>Zarr v3, Icechunk and CfRadial2 all the way down. Nothing proprietary, no lock-in.</span>
-  </a>
-  <a class="rdt-highlight rdt-highlight--one" href="1.NEXRAD-KLOT-Demo.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 21 7.5 12 12 3 7.5 12 3"></polygon><polyline points="3 12.5 12 17 21 12.5"></polyline><polyline points="3 17 12 21.5 21 17"></polyline></svg>
-    <strong>One dataset</strong>
-    <span>Every VCP and sweep on a single time axis, instead of a directory of binary files.</span>
-  </a>
-</div>
+{.rdt-caption}
+The derecho of 10 August 2020 approaching Chicago. The [quickstart](quickstart.md) makes this image.
+:::
+::::
+:::::
 
-## Choose your path
+## Where do you want to start?
 
 ````{grid} 1 1 3 3
 :gutter: 3
 
-```{grid-item-card}
-:link: 1.NEXRAD-KLOT-Demo
+```{grid-item-card} I am new here
+:link: quickstart
 :link-type: doc
-:class-card: rdt-cta-card
 
-:::{card-header}
-**Analyze your own event**
-:::
-
-Open the KLOT archive, slice a single severe-weather scan straight from object storage, and plot it — in 5 lines.
-
-:::{card-footer}
-[Notebook 1 →](1.NEXRAD-KLOT-Demo) · [Quickstart →](quickstart.md)
-:::
+Install the packages, open the dataset and plot a storm. It takes about five minutes, and you do not need to know radar.
 ```
 
-```{grid-item-card}
-:link: 3.QVP-Workflow-Comparison
+```{grid-item-card} I have a question to answer
+:link: guides/index
 :link-type: doc
-:class-card: rdt-cta-card
 
-:::{card-header}
-**Reproduce paper results**
-:::
-
-Reproduce Ryzhkov et al. (2016) Fig. 4 in `~10 s` on a laptop. Then push to seasonal scale with Marshall–Palmer QPE.
-
-:::{card-footer}
-[Notebook 3 →](3.QVP-Workflow-Comparison) · [Notebook 4 →](4.QPE-Scaling-Benchmark)
-:::
+Short recipes: find scans, choose the right sweep, follow a storm in time, save a piece of the data.
 ```
 
-```{grid-item-card}
-:link: about
+```{grid-item-card} I want to know how it works
+:link: concepts/data-model
 :link-type: doc
-:class-card: rdt-cta-card
 
-:::{card-header}
-**Understand the data model**
-:::
-
-The DataTree / Icechunk / Zarr stack, the AtmoScale parent platform, and a glossary of every radar acronym in one place.
-
-:::{card-footer}
-[About →](about.md) · [Glossary →](glossary.md)
-:::
+Why the data is a tree, how it is stored, and a full reference of every variable and code.
 ```
-
 ````
 
-## What is radar-datatree?
+## What is it?
 
-**radar-datatree** is a [FAIR](https://www.go-fair.org/fair-principles/) and cloud-native framework that turns fragmented weather radar archives — millions of standalone binary files with no temporal indexing — into hierarchical, time-indexed, analysis-ready datasets queryable directly from object storage. Built on the WMO FM-301/CfRadial 2.1 standard, [xarray.DataTree](https://docs.xarray.dev/en/stable/user-guide/hierarchical-data.html), [Zarr v3](https://zarr.dev), and [Icechunk](https://icechunk.io).
+Weather radars save one file for each scan of the sky, every few minutes, for years. The files are public, but to study a storm you first have to find them, download them and decode them one by one.
 
-Instead of downloading and parsing thousands of binary files, you get direct access to time-indexed, multidimensional arrays — right from your Python session.
+**Radar DataTree** does that work once. It arranges all the scans of a radar in one tree, ordered by time, that you open with [xarray](https://docs.xarray.dev/). It is open source, and reading the data needs no account.
 
-The design and its benchmarks are described in *Ladino-Rincón et al.* (2026), *Radar DataTree: A Cloud-Native AI-Ready Data Model for Accessible, Time-Aware Weather Radar Datasets*, submitted to *IEEE Transactions on Big Data*. [Notebook 3](3.QVP-Workflow-Comparison) and [Notebook 4](4.QPE-Scaling-Benchmark) reproduce its two case studies — see [About](about.md) for the full citation.
-
-On the AtmoScale website: [Radar DataTree in plain language](https://atmoscale.ai/radar-datatree.html), the [NEXRAD ARCO dataset](https://atmoscale.ai/data.html), and a [live NEXRAD viewer](https://atmoscale.ai/live/) that runs in your browser.
+| | |
+|---|---|
+| **Data today** | NEXRAD radar KLOT (Chicago), from October 2011. See [available datasets](reference/datasets.md) |
+| **You need** | Python 3.12 or later, and basic knowledge of xarray |
+| **Built on** | [Zarr](https://zarr.dev), [Icechunk](https://icechunk.io) and `xarray.DataTree`, all open |
+| **Coming from V1?** | Read [what changed](concepts/v1-to-v2.md) |
 
 ```{toctree}
 :hidden:
-:maxdepth: 1
-:caption: User guide
+:caption: Get started
 
 installation
 quickstart
-tutorials
+radar-basics
+```
+
+```{toctree}
+:hidden:
+:caption: Guides
+
+guides/index
+guides/find-scans
+guides/moments
+guides/low-level-series
+guides/extra-cuts
+guides/missing-data
+guides/save-a-subset
+guides/performance
+```
+
+```{toctree}
+:hidden:
+:caption: How it works
+
+concepts/data-model
+concepts/storage
+concepts/v1-to-v2
+```
+
+```{toctree}
+:hidden:
+:caption: Reference
+
+reference/datasets
+reference/tree
+reference/variables
+reference/codes
+reference/vcps
 glossary
+```
+
+```{toctree}
+:hidden:
+:caption: More
+
+tutorials
 about
 ```

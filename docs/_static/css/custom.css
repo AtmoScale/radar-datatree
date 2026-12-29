@@ -1,10 +1,8 @@
-/* radar-datatree custom CSS — Phase 3 visual polish.
- * Layered on top of pydata-sphinx-theme + sphinx-book-theme:
- *   - Brand tokens (light + dark) pulled from the logo
- *   - Distinctive typography (Bricolage Grotesque / Inter Tight / JetBrains Mono)
- *   - Hero treatment + 3-CTA card design
- *   - Branded code blocks
- *   - Sidebar polish + Phase 1/2 layout fixes preserved below
+/* Radar DataTree site styles, on top of sphinx-book-theme:
+ *   - brand colors, light and dark
+ *   - fonts
+ *   - the opening of the home page
+ *   - cards, code blocks, sidebar
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
@@ -90,132 +88,55 @@ code, kbd, samp, pre, tt,
 }
 
 /* ============================================================
- * 3. Hero — asymmetric layout + radar-sweep signature
+ * 3. Home page opening
  * ============================================================ */
 
 .rdt-hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1.25rem;
-  padding: 4rem 2rem 4.25rem;
-  margin: -1rem -1rem 3.5rem;
-  border-radius: 1.25rem;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(19, 181, 234, 0.04), transparent 60%),
-    var(--rdt-bg-elevated);
-  border: 1px solid var(--rdt-border);
+  margin: 0.5rem 0 1rem;
 }
 
-html[data-theme="dark"] .rdt-hero {
-  background:
-    linear-gradient(180deg, rgba(63, 200, 242, 0.06), transparent 60%),
-    var(--rdt-bg-elevated);
+.rdt-hero .rdt-hero-text {
+  align-self: center;
 }
 
-/* Radar-sweep signature: a soft conic-gradient cone anchored off the
- * top-right corner, slowly rotating. Echoes the radar sweep in the
- * brand mark. Reduced-motion users see it as a static glow. */
-.rdt-hero::before {
-  content: "";
-  position: absolute;
-  top: -45%;
-  right: -25%;
-  width: 75%;
-  aspect-ratio: 1;
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    transparent 0deg,
-    rgba(19, 181, 234, 0.32) 18deg,
-    rgba(19, 181, 234, 0.10) 42deg,
-    transparent 60deg,
-    transparent 360deg
-  );
-  border-radius: 50%;
-  filter: blur(36px);
-  pointer-events: none;
-  z-index: 0;
-  animation: rdt-radar-sweep 18s linear infinite;
-  transform-origin: 50% 50%;
+.bd-content .rdt-hero-lead {
+  font-family: var(--rdt-font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--rdt-navy-900);
 }
 
-html[data-theme="dark"] .rdt-hero::before {
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    transparent 0deg,
-    rgba(63, 200, 242, 0.40) 18deg,
-    rgba(63, 200, 242, 0.14) 42deg,
-    transparent 60deg,
-    transparent 360deg
-  );
+.rdt-hero .rdt-hero-text .sd-btn {
+  margin: 0.25rem 0.5rem 0.25rem 0;
 }
 
-@keyframes rdt-radar-sweep {
-  to { transform: rotate(360deg); }
+.bd-content .sd-btn-primary {
+  background-color: #0E7490 !important;
+  border-color: #0E7490 !important;
+  color: #FFFFFF !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rdt-hero::before { animation: none; }
+.bd-content .sd-btn-outline-primary {
+  border-color: var(--rdt-teal-700) !important;
+  color: var(--rdt-teal-700) !important;
 }
 
-.rdt-hero-banner {
-  display: block !important;
-  width: 100%;
-  height: auto;
-  max-width: 640px;
-  margin: 0 auto !important;
-  position: relative;
-  z-index: 1;
+.bd-content .sd-btn-outline-primary:hover {
+  background-color: var(--rdt-bg-elevated) !important;
 }
 
-.rdt-hero .rdt-tagline {
-  position: relative;
-  z-index: 1;
-  font-family: var(--rdt-font-body);
-  font-size: 1rem;
+.rdt-hero img {
+  border-radius: 0.75rem;
+}
+
+.bd-content .rdt-caption {
+  font-size: 0.85rem;
   color: var(--rdt-text-muted);
-  letter-spacing: 0.005em;
-  line-height: 1.55;
-  margin: 0;
-  max-width: 60ch;
-}
-
-.rdt-hero .rdt-tagline a {
-  color: var(--rdt-teal-700);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  font-weight: 500;
-}
-
-html[data-theme="dark"] .rdt-hero .rdt-tagline a {
-  color: var(--rdt-teal-500);
-}
-
-/* Tighter padding on small viewports. */
-@media (max-width: 720px) {
-  .rdt-hero {
-    padding: 2.5rem 1.25rem 2.75rem;
-  }
-  .rdt-hero::before {
-    top: -25%;
-    right: -35%;
-    width: 100%;
-  }
-}
-
-/* The “What is radar-datatree?” paragraph sits right under the hero. */
-.bd-content > section > p:first-of-type {
-  font-size: 1.1rem;
-  line-height: 1.7;
 }
 
 /* ============================================================
- * 4. Cards (CTA + tutorials)
+ * 4. Cards
  * ============================================================ */
 
 /* Base card brand treatment — applies to any sphinx-design card. */
@@ -243,9 +164,6 @@ html[data-theme="dark"] .rdt-hero .rdt-tagline a {
   }
 }
 
-/* Top accent bar — top corners rounded to match the card body, since
- * the named cards (.rdt-cta-card, .rdt-tutorial-card) drop overflow:
- * hidden so the chip badge can float past the card edge. */
 .bd-content .sd-card::before {
   content: "";
   display: block;
@@ -260,8 +178,7 @@ html[data-theme="dark"] .rdt-hero .rdt-tagline a {
   opacity: 1;
 }
 
-.bd-content .sd-card .sd-card-body,
-.bd-content .sd-card .sd-card-text {
+.bd-content .sd-card .sd-card-body {
   padding: 1rem 1.1rem 0.4rem;
 }
 
@@ -273,25 +190,7 @@ html[data-theme="dark"] .rdt-hero .rdt-tagline a {
   color: var(--rdt-text-muted);
 }
 
-/* Tutorial cards specifically — tighter still since the content was
- * trimmed to one short paragraph + meta strip. */
-.bd-content .rdt-tutorial-card .sd-card-body,
-.bd-content .rdt-tutorial-card .sd-card-text {
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-
-.bd-content .rdt-tutorial-card .sd-card-text > p {
-  margin-bottom: 0.6rem;
-}
-
-.bd-content .rdt-tutorial-card .sd-card-text > p:last-of-type {
-  margin-bottom: 0;
-}
-
-/* Card title (was "1 · Install" etc., now bare "Install" — the
- * numbered chip badge below provides the sequence cue). */
-.bd-content .sd-card strong {
+.bd-content .sd-card .sd-card-title {
   color: var(--rdt-navy-900);
   font-family: var(--rdt-font-display);
   font-weight: 600;
@@ -299,195 +198,8 @@ html[data-theme="dark"] .rdt-hero .rdt-tagline a {
   letter-spacing: -0.01em;
 }
 
-html[data-theme="dark"] .bd-content .sd-card strong {
+html[data-theme="dark"] .bd-content .sd-card .sd-card-title {
   color: var(--rdt-navy-900);
-}
-
-/* Numbered chip badge — floats off the top-right of each CTA / tutorial
- * card. Two named counters so CTA cards and tutorial cards each restart
- * at 1. The .bd-article scope resets both counters once per page. */
-.bd-article {
-  counter-reset: rdt-cta-num rdt-tut-num;
-}
-
-.rdt-cta-card { counter-increment: rdt-cta-num; }
-.rdt-tutorial-card { counter-increment: rdt-tut-num; }
-
-.bd-content .rdt-cta-card,
-.bd-content .rdt-tutorial-card {
-  position: relative;
-  overflow: visible;
-}
-
-.rdt-cta-card::after,
-.rdt-tutorial-card::after {
-  position: absolute;
-  top: -12px;
-  right: 16px;
-  z-index: 3;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.85rem;
-  height: 1.85rem;
-  padding: 0 0.55rem;
-
-  font-family: var(--rdt-font-mono);
-  font-weight: 700;
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: #FFFFFF;
-
-  background: var(--rdt-teal-500);
-  border: 2px solid var(--rdt-bg);
-  border-radius: 999px;
-  box-shadow: 0 6px 12px -4px rgba(15, 47, 77, 0.25);
-
-  transition: transform 180ms ease, background-color 180ms ease;
-}
-
-.rdt-cta-card::after { content: counter(rdt-cta-num, decimal-leading-zero); }
-.rdt-tutorial-card::after { content: counter(rdt-tut-num, decimal-leading-zero); }
-
-.rdt-cta-card:hover::after,
-.rdt-tutorial-card:hover::after {
-  transform: scale(1.06);
-  background: var(--rdt-teal-700);
-}
-
-/* Landing-page hero metrics — flat stat bar, deliberately *not* cards.
- * Keeping only one row of cards on the page (Choose-your-path) so the
- * navigation hierarchy reads cleanly. */
-/* Homepage highlight cards.
- *
- * These replaced a numeric stat bar. Three qualitative claims rendered as three
- * identical 3rem headlines were indistinguishable and wrapped 2+1 on a laptop,
- * so each now carries its own accent colour and icon, and the whole card is the
- * link rather than an underlined caption. */
-.bd-content .rdt-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.75rem 0 2.5rem;
-}
-
-@media (max-width: 900px) {
-  .bd-content .rdt-highlights { grid-template-columns: 1fr; }
-}
-
-.bd-content .rdt-highlight {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-  padding: 1.15rem 1.25rem;
-  background: var(--rdt-bg-elevated);
-  border: 1px solid var(--rdt-border);
-  border-left: 4px solid var(--rdt-highlight-accent);
-  border-radius: 0.5rem;
-  text-decoration: none !important;
-  color: inherit;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
-.bd-content .rdt-highlight:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(15, 47, 77, 0.1);
-  border-color: var(--rdt-highlight-accent);
-}
-
-.bd-content .rdt-highlight svg {
-  width: 1.6rem;
-  height: 1.6rem;
-  color: var(--rdt-highlight-accent);
-}
-
-.bd-content .rdt-highlight strong {
-  font-family: var(--rdt-font-display, var(--rdt-font-body));
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--rdt-navy-900);
-}
-
-.bd-content .rdt-highlight span {
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--pst-color-text-muted);
-}
-
-/* One accent per card, so they are told apart at a glance. */
-.bd-content .rdt-highlight--speed { --rdt-highlight-accent: var(--rdt-teal-500); }
-.bd-content .rdt-highlight--open  { --rdt-highlight-accent: var(--rdt-green-500); }
-.bd-content .rdt-highlight--one   { --rdt-highlight-accent: var(--rdt-orange-500); }
-
-html[data-theme="dark"] .rdt-cta-card::after,
-html[data-theme="dark"] .rdt-tutorial-card::after {
-  color: #0B1220;
-  border-color: var(--rdt-bg-elevated);
-}
-
-/* Tutorial-card footer meta strip:
- *   [Read] 5 min · [Run] ~1 min · {bdg-success}`Beginner`
- * Mono labels in muted brand teal; tabular-nums so durations align. */
-.rdt-tutorial-card .sd-card-footer {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-family: var(--rdt-font-mono);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-  color: var(--rdt-navy-900);
-}
-
-.rdt-tutorial-card .sd-card-footer .rdt-meta-label {
-  color: var(--rdt-teal-700);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.7rem;
-  margin-right: 0.15rem;
-}
-
-html[data-theme="dark"] .rdt-tutorial-card .sd-card-footer .rdt-meta-label {
-  color: var(--rdt-teal-500);
-}
-
-/* sphinx-design badges in the meta strip — tighten so they sit on the
- * baseline of the mono text instead of looking pasted in. */
-.rdt-tutorial-card .sd-card-footer .sd-badge {
-  font-family: var(--rdt-font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-
-/* Page-load stagger on the tutorial-card grid: subtle 8px rise + fade,
- * cascaded 80ms apart. Targets the .sd-col wrapper that sphinx-design
- * places around each grid-item-card so :nth-of-type counts cards in
- * grid order. Honors prefers-reduced-motion (no-preference only). */
-@media (prefers-reduced-motion: no-preference) {
-  .bd-content .sd-col-card .rdt-tutorial-card,
-  .bd-content [class*="sd-col"] .rdt-tutorial-card {
-    opacity: 0;
-    animation: rdt-card-rise 380ms cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
-  }
-  .bd-content [class*="sd-col"]:nth-of-type(1) .rdt-tutorial-card { animation-delay: 0ms; }
-  .bd-content [class*="sd-col"]:nth-of-type(2) .rdt-tutorial-card { animation-delay: 80ms; }
-  .bd-content [class*="sd-col"]:nth-of-type(3) .rdt-tutorial-card { animation-delay: 160ms; }
-}
-
-@keyframes rdt-card-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ============================================================
@@ -509,6 +221,19 @@ html[data-theme="dark"] .rdt-tutorial-card .sd-card-footer .rdt-meta-label {
   padding: 1rem 1.25rem;
   line-height: 1.65;
   font-size: 0.9375rem;
+}
+
+/* Smaller code, so that a line of 88 characters fits on most screens */
+.bd-content div[class*="highlight"] pre {
+  font-size: 0.8rem;
+}
+
+/* Tables made by pandas */
+.bd-content table.dataframe th,
+.bd-content table.dataframe td {
+  padding: 0.3rem 0.7rem;
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* Inline code stays subtle */
@@ -606,37 +331,7 @@ html[data-theme="dark"] .bd-content a:not(.sd-card):not(.btn):not(.headerlink) {
 }
 
 /* ============================================================
- * 8. Utilities
- * ============================================================ */
-
-/* Visually hidden but reachable by screen readers and the theme's
- * prev/next nav. The landing page uses this on its H1 so the banner
- * image stays the visual title while accessibility + nav links still
- * have a real heading to read.
- */
-.rdt-sr-only,
-.bd-content #radar-datatree > h1:first-child {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* The landing section's H1 is what Sphinx uses for prev/next nav and
- * page title — keep it in the DOM but hide it visually so the banner
- * image stays the visual page header. Targeting the auto-generated
- * section id (#radar-datatree, derived from the heading text) instead
- * of putting {.rdt-sr-only} as an attrs_block before the heading,
- * because attrs_block applies the class to the wrapping <section>
- * which then hides the entire article body. */
-
-/* ============================================================
- * 9. Phase 1/2 layout & chrome fixes (preserved)
+ * 8. Layout
  * ============================================================ */
 
 img.logo__image {

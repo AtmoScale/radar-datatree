@@ -20,6 +20,7 @@ dependencies:
   - zarr>=3.1.2
   - s3fs>=2025.5.1
   - boto3>=1.41.5
+  - h5netcdf>=1.6
   # pyproject.toml requires >=2026.12.0; conda-forge's newest is 2026.9.0. Raise when it lands.
   - xarray>=2026.9.0
   - xradar>=0.12.0
@@ -32,7 +33,7 @@ dependencies:
   - pyproj>=3.6.0
   - pip
   - pip:
-      - icechunk>=2.4.1,<2.5
-      - rustytree-xarray>=0.6.0
+      - icechunk>=2.5.0,<2.6
+      - rustytree-xarray>=0.9.0
       - sphinx-design>=0.8.0
       - sphinx-copybutton>=0.5.1

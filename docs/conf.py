@@ -25,6 +25,7 @@ sitemap_url_scheme = "{link}"
 nb_execution_mode = (
     "cache"  # Execute and cache results; re-execute only when code changes
 )
+# The guides (.md with a kernelspec) run against the live V2 dataset too.
 # Per-cell timeout (seconds). The file-based 1-day download cell in
 # notebook 3 (the file-based QVP download loop) takes ~7–8 minutes on a CI runner.
 nb_execution_timeout = 600
@@ -73,6 +74,8 @@ html_theme_options = {
     "use_repository_button": True,
     "use_download_button": True,
     "show_toc_level": 2,
+    # The sidebar already has a search box; without this the header has one too.
+    "navbar_persistent": [],
     "logo": {
         "image_light": "_static/logo.png",
         "image_dark": "_static/logo-dark.png",
@@ -102,7 +105,7 @@ html_context = {
     "og_site_name": "AtmoScale",
     "og_title": "Radar DataTree",
     "og_description": (
-        "Stream petabyte-scale NEXRAD radar archives from the cloud — the "
+        "Stream petabyte-scale NEXRAD radar datasets from the cloud — the "
         "open-source on-ramp to the AtmoScale platform."
     ),
     "og_image": "https://atmoscale.github.io/radar-datatree/_static/social-card.png",
@@ -147,3 +150,22 @@ exclude_patterns = [
 
 # Suppress warnings for notebooks with no outputs
 suppress_warnings = ["myst.header"]
+
+
+def _drop_launch_button(app, pagename, templatename, context, doctree):
+    """Hide the Colab button on Markdown pages, which Colab cannot open.
+
+    The theme adds it to every page that runs code. These pages still offer the
+    generated notebook under the download button.
+    """
+    if app.env.doc2path(pagename).suffix == ".md":
+        context["header_buttons"] = [
+            button
+            for button in context.get("header_buttons", [])
+            if button.get("label") != "launch-buttons"
+        ]
+
+
+def setup(app):
+    # After the theme, which adds the button at priority 501.
+    app.connect("html-page-context", _drop_launch_button, priority=900)

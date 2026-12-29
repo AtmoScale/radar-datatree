@@ -1,6 +1,6 @@
 # Glossary
 
-Quick reference for radar and infrastructure terms used across the tutorials.
+The radar and data terms used in these pages.
 
 ## Radar terms
 
@@ -10,22 +10,50 @@ ARCO
   indexed so it can be queried directly from object storage without
   preprocessing or downloads.
 
+AVSET
+  A function of the radar that ends a volume early when there is nothing to see
+  at the higher angles.
+
+Batch
+  A sweep that measures all the moments at once, used at middle angles.
+
 DBZH
   Horizontal-polarization reflectivity factor, in decibels (dBZ). The primary
   radar variable — high values indicate intense precipitation, hail, or
   strong scatterers.
 
+Doppler sweep
+  A sweep made to measure velocity. At the lowest angles it follows a
+  surveillance sweep at the same angle.
+
+Gate
+  One cell of a sweep: one azimuth and one range. In NEXRAD it is 250 m long.
+
 KLOT
-  NEXRAD radar site near Chicago, IL. The public archive at
-  `s3://nexrad-arco/KLOT` is the entry-point dataset for Notebook 1.
+  NEXRAD radar near Chicago, IL. See {doc}`reference/datasets`.
 
 KVNX
   NEXRAD radar site near Vance AFB, OK. Used in Notebook 3 to reproduce
   Ryzhkov et al. (2016).
 
+Moment
+  Each of the quantities that the radar measures in a gate, such as
+  reflectivity or velocity.
+
+MPDA
+  A second Doppler sweep at the same angle with another pulse rate, which helps
+  to measure faster winds.
+
+MRLE
+  Extra scans of the lowest two to four angles in the middle of a volume.
+
 NEXRAD
   **Next Generation Weather Radar** — the U.S. national network of WSR-88D
   dual-polarization Doppler radars operated by NOAA/NWS.
+
+Nyquist velocity
+  The highest speed that a Doppler sweep can measure. Faster speeds appear with
+  the wrong sign (aliasing).
 
 PHIDP
   Differential propagation phase (Φ_DP), in degrees. Increases as the signal
@@ -51,14 +79,29 @@ RHOHV
   (≈ 0.98+); drops where hail, melting, or non-meteorological echoes are
   present.
 
+Range folded
+  An echo whose distance the radar could not tell.
+
+SAILS
+  Extra scans of the lowest angle in the middle of a volume, up to three.
+
+Surveillance sweep
+  A sweep made to see far. It gives the best reflectivity and polarimetric
+  moments.
+
 Sweep
   A single 360° conical scan at a fixed antenna elevation. A NEXRAD VCP
-  cycles through several sweeps (typically 5–16) at increasing elevations.
+  cycles through several sweeps (7 to 20) at increasing elevations. Also called
+  a cut.
 
 VCP
   **Volume Coverage Pattern** — a pre-defined sequence of sweeps that NEXRAD
   cycles through (e.g., VCP-12 general use, VCP-212 severe weather, VCP-34
   clear-air mode). Each VCP has different elevation angles and scan timing.
+
+Volume
+  One complete scan of a pattern, from the lowest angle to the highest. It takes
+  4 to 10 minutes, and is one source file.
 
 ZDR
   Differential reflectivity (Z_DR), in dB — the ratio of horizontal to
@@ -69,6 +112,9 @@ ZDR
 ## Infrastructure terms
 
 ```{glossary}
+Chunk
+  The smallest piece of an array that can be read. Here, one moment of one scan.
+
 DataTree
   Hierarchical container in xarray (`xarray.DataTree`) that holds multiple
   datasets in a tree of nodes — the model used here to organize radar
@@ -80,53 +126,20 @@ Icechunk
   `nexrad-arco` bucket is an Icechunk repository.
 
 rustytree
-  Rust-backed xarray DataTree backend (`rustytree-xarray` on PyPI). Drop-in
-  replacement for `engine="zarr"`, ~10× faster on Icechunk repos served
-  from S3. Used as `engine="rustytree"` in `xr.open_datatree(...)`. With
+  Rust-backed xarray DataTree backend (`rustytree-xarray` on PyPI). A
+  replacement for `engine="zarr"` that opens a tree much faster. Used as `engine="rustytree"` in `xr.open_datatree(...)`. With
   `lazy_indexes=True` it skips reading the coordinate labels at open and reads
   each one once, on first use.
+
+Shard
+  One stored object with many chunks inside. Here, 288 of them.
+
+View
+  A second order of data that is already in the dataset, made of references and
+  not of copies.
 
 Zarr v3
   Cloud-optimized chunked-array storage spec. Variables are split into
   independently compressed chunks; clients fetch only the chunks needed for
   a given query.
 ```
-
-(how-big-is-the-archive)=
-## How big is the archive?
-
-Five different numbers get called "size", and they differ by orders of magnitude. Quoting the
-wrong one is the easiest way to mislead — so here is what each means for `nexrad-arco/KLOT`.
-
-**Logical size** — what `dt.nbytes` reports: every array's uncompressed extent, as if you
-materialized the whole archive in memory. Notebook 1 prints **>100 TB for KLOT alone**, and it
-grows with every volume the radar completes. It is the honest answer to "how much data is
-addressable", and a meaningless answer to "how much storage does this need".
-
-**Compressed source size** — the bytes of the original NEXRAD Level II objects, which gzip at
-roughly 4:1, so their stored footprint is far below the logical size. (The ARCO chunks themselves
-are stored uncompressed, so for them bytes on the wire equal bytes in memory.)
-
-**Materialized size** — what a *native* ARCO copy occupies once decoded, harmonized and
-rechunked. This is real duplicated storage, and it is the cost virtualization avoids.
-
-**Virtual reference size** — what a repo like `KLOT-lowsweeps` occupies: manifests, essentially.
-Its chunks are byte-range references into chunks that already exist, so publishing another view of
-the archive costs almost nothing. Notebook 2 shows `session.chunk_type(...)` reporting
-`ChunkType.virtual` for exactly this reason.
-
-Be precise about what that proves. `KLOT-lowsweeps` references the **already-converted ARCO
-chunks**, so it avoids a *second* duplication, not the first — the conversion it points into has
-already written a full copy of the payload. References that point straight at the raw Level II
-objects, skipping conversion altogether, are the stronger claim; they require a NEXRAD codec at
-read time and are not demonstrated on this site yet.
-
-**Bytes transferred** — what a bounded query actually pulls over the network, and usually the only
-one a user feels. In Notebook 3's benchmark the file-based path moves ~810 MiB compressed — about
-3.2 GB once decoded — to extract the 146 MB the analysis needs; the ARCO path streams those 146 MB
-and nothing else. Note which ratio is which: the headline **22×** is the *decoded* comparison; on
-the wire the saving is nearer **5.5×**.
-
-That last contrast is the point: the advantage is **selective access**, not compression. A claim
-like "100 TB queryable from a laptop" is true only in the logical sense — the laptop never holds
-100 TB, it fetches the few hundred megabytes the query touches.

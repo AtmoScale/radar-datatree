@@ -1,71 +1,19 @@
 # Tutorials
 
-Four runnable notebooks — each end-to-end on the public archives, no credentials. Take them in order; each one builds on what the last one taught.
+Four complete notebooks, from the first plot to a published figure. Each one runs on its own, also in Google Colab.
 
-:::{tip}
-Run [Verify your install](installation.md#verify-your-install) once before the first tutorial to confirm `import xarray, icechunk` and the connection to `s3://nexrad-arco` work in your environment.
-:::
-
-````{grid} 1 1 2 2
-:gutter: 3
-
-```{grid-item-card}
-:link: 1.NEXRAD-KLOT-Demo
-:link-type: doc
-:class-card: rdt-tutorial-card
-
-**Open weather radar archives in 5 lines of code**
-
-Open the KLOT (Chicago) archive on the [AWS Open Data Registry](https://registry.opendata.aws/nexrad-arco/) as one `xarray.DataTree`, narrow it to a single VCP and sweep, and read back one scan of a July 2016 hailstorm as reflectivity.
-
-:::{card-footer}
-[Read]{.rdt-meta-label} 5 min · [Run]{.rdt-meta-label} ~1 min · {bdg-success}`Beginner`
-:::
+```{note}
+These notebooks read the **V1** datasets, because they reproduce published results made with them. What you learn applies to V2, but the addresses and some names are different: see {doc}`concepts/v1-to-v2`. To start with V2, use the {doc}`quickstart`.
 ```
 
-```{grid-item-card}
-:link: 2.KLOT-LowSweeps
-:link-type: doc
-:class-card: rdt-tutorial-card
+| Notebook | You will | Level | Time to run |
+|---|---|---|---|
+| {doc}`1. NEXRAD KLOT demo <1.NEXRAD-KLOT-Demo>` | open the dataset and plot one scan | Beginner | 1 min |
+| {doc}`2. Low sweeps <2.KLOT-LowSweeps>` | read the lowest sweeps as one series, and plot the four polarimetric moments | Beginner | 1 min |
+| {doc}`3. QVP comparison <3.QVP-Workflow-Comparison>` | reproduce a figure of Ryzhkov et al. (2016) from files and from the dataset, and compare the time | Intermediate | 6 min |
+| {doc}`4. Rainfall at scale <4.QPE-Scaling-Benchmark>` | turn reflectivity into rainfall for one day, with templates for months | Intermediate | 1 min |
 
-**Get only the sweep you need**
-
-Only need the cuts closest to the ground? Open the `KLOT-lowsweeps` **virtual reference** archive and get `sweep_0` and `sweep_1` as continuous time axes over the whole record — no VCP bookkeeping, and no bytes copied. See why both sit at the same 0.5° elevation (the split cut), then plot Z, ZDR, RHOHV and PHIDP.
-
-:::{card-footer}
-[Read]{.rdt-meta-label} 5 min · [Run]{.rdt-meta-label} ~1 min · {bdg-success}`Beginner`
-:::
-```
-
-```{grid-item-card}
-:link: 3.QVP-Workflow-Comparison
-:link-type: doc
-:class-card: rdt-tutorial-card
-
-**Reproduce Ryzhkov et al. (2016): traditional vs ARCO**
-
-Compute the QVP for the May 20, 2011 KVNX MCS via the traditional file workflow vs ARCO streaming, assert both produce the identical profile, and measure the gap — **hours of preparation become seconds of analysis**. The notebook re-measures on your machine rather than quoting a fixed number.
-
-:::{card-footer}
-[Read]{.rdt-meta-label} 7 min · [Run]{.rdt-meta-label} ~6 min · {bdg-warning}`Intermediate`
-:::
-```
-
-```{grid-item-card}
-:link: 4.QPE-Scaling-Benchmark
-:link-type: doc
-:class-card: rdt-tutorial-card
-
-**QPE scaling: from hours to months**
-
-Marshall–Palmer Z–R rainfall accumulation, live for one day. Cluster-recommended copy-paste templates for **7d / 30d / 6mo** runs included.
-
-:::{card-footer}
-[Read]{.rdt-meta-label} 5 min · [Run]{.rdt-meta-label} ~1 min · {bdg-warning}`Intermediate`
-:::
-```
-
-````
+Notebooks 3 and 4 are the two case studies of the {ref}`paper <citation>`.
 
 ```{toctree}
 :hidden:

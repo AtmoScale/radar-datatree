@@ -14,14 +14,25 @@ that moved — rather than every internal edit.
 
 ## Unreleased
 
+### Added
+
+- **Documentation for Radar DataTree V2.** The site is now in five parts: *Get started*, *Guides*,
+  *How it works*, *Reference* and *More*. The guides are short recipes that run against the public
+  V2 dataset of KLOT each time the site is built.
+- [From V1 to V2](concepts/v1-to-v2.md) says which dataset to use and what to change in your code.
+
 ### Fixed
 
-- The README and Notebooks 1 and 3 now say that the **KVNX archive is on the Open Storage Network**
+- The README and Notebooks 1 and 3 now say that the **KVNX dataset is on the Open Storage Network**
   (`https://umn1.osn.mghpcc.org`), not AWS. The README listed it on AWS, and Notebook 1 suggested
   swapping only the prefix, which fails because the AWS bucket has no KVNX data.
 
 ### Changed
 
+- The Quickstart now reads the V2 dataset and ends in a plot. The tutorials still read V1. All
+  addresses of existing pages are the same.
+- The site now needs **icechunk 2.5 and rustytree-xarray 0.9**, also in the Colab cell of Notebooks
+  1–4. Re-sync a local environment with `uv sync`.
 - The homepage hero now leads with what the project does — *"Query decades of weather radar
   straight from object storage"* — instead of announcing the accompanying manuscript. The paper
   reference moved into *What is radar-datatree?*, where it can say which notebooks reproduce its
@@ -34,7 +45,7 @@ that moved — rather than every internal edit.
   bootstrap cell in Notebooks 1–4 installs those versions and now pins `xarray` explicitly. If you
   already have a local environment, re-sync it (`uv sync`): icechunk and rustytree-xarray must share
   an icechunk minor, and a mixed install fails at open time with `wrong msgpack marker`.
-- Every tutorial and the Quickstart now open the archive with **lazy indexes**
+- Every tutorial and the Quickstart now open the dataset with **lazy indexes**
   (`lazy_indexes=True`, new in rustytree-xarray 0.6). Opening is several times faster because the
   coordinate labels (`vcp_time`, `azimuth`, `range`) are no longer read up front; each is read
   once, the first time a `.sel()`, alignment or `concat` needs it, so the first selection on a
@@ -47,7 +58,7 @@ that moved — rather than every internal edit.
 ### Fixed
 
 - **Corrected an overstated virtualization claim.** Notebook 2 said *"No bytes were copied to build
-  it"* of `KLOT-lowsweeps`, and the glossary said it *"re-indexes the archive rather than copying
+  it"* of `KLOT-lowsweeps`, and the glossary said it *"re-indexes the dataset rather than copying
   it"*. Both are literally true and both invited the wrong conclusion: that repo references the
   **already-converted ARCO chunks**, so it avoids a *second* duplication, not the first. References
   that point straight at raw Level II — the stronger claim — need a NEXRAD codec at read time and

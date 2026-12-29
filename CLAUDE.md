@@ -37,9 +37,26 @@ Data is organized hierarchically by Volume Coverage Pattern (VCP) and sweep:
 ...
 ```
 
-This is a documentation-focused repository. The actual library code under `src/radar_datatree/` is minimal — the primary content is four progressive, self-contained Jupyter notebook tutorials built with Sphinx + MyST-NB.
+This is a documentation-focused repository. The actual library code under `src/radar_datatree/` is minimal — the primary content is the documentation site under `docs/` (Radar DataTree V2) and four self-contained Jupyter notebook tutorials (V1 datasets), built with Sphinx + MyST-NB.
+
+## Documentation site
+
+`docs/` has five parts, in the toctrees of `docs/index.md`: *Get started* (installation, quickstart,
+radar-basics), *Guides* (`guides/`, one question per page), *How it works* (`concepts/`), *Reference*
+(`reference/`) and *More* (tutorials, about).
+
+- New readers come first: *Get started* and the guides use plain words and short examples; detail goes
+  to `concepts/` and `reference/`.
+- Pages with `file_format: mystnb` in the front matter run against the public V2 dataset in every
+  uncached build. Keep each one under about 20 seconds and pin it to fixed past events.
+- Say **dataset**, never *archive*, for what we publish (`nexrad-arco`). Published titles keep their words.
+- Keep the addresses of existing pages (`quickstart`, `glossary`, `about`, …): the notebooks and other
+  sites link to them.
 
 ## Available Data
+
+V2 (what the docs use): `s3://nexrad-arco/v2/materialized/KLOT`, AWS `us-east-1`, anonymous. The user
+pages about it are `docs/reference/` and `docs/concepts/`. V1 (what the notebooks use) is below.
 
 NEXRAD KLOT data on OSN:
 - Bucket: `nexrad-arco`
@@ -98,8 +115,8 @@ All dependencies are now plain PyPI version ranges in `pyproject.toml` — the e
 `xarray` fork and pinned `icechunk` commit are gone. Notable constraints:
 
 - **numpy**: capped at `<2.6` deliberately; do not lift without re-running every notebook.
-- **rustytree-xarray** `>=0.6.0`: the Rust DataTree backend the notebooks open with.
-- **icechunk** `>=2.4.1,<2.5`: must match the icechunk minor rustytree-xarray is built against —
+- **rustytree-xarray** `>=0.9.0`: the Rust DataTree backend the notebooks open with.
+- **icechunk** `>=2.5.0,<2.6`: must match the icechunk minor rustytree-xarray is built against —
   a mismatch fails at runtime with `wrong msgpack marker` or `array had incorrect length`. Bump the
   two together, **and** in the Colab bootstrap `%pip install` cell of NB1–NB4 (Colab ignores
   `pyproject.toml`, so an unpinned `icechunk` there pulls the newest minor).
@@ -151,8 +168,8 @@ dtree = xr.open_datatree(
 
 ## Key Files
 
-- `notebooks/1.NEXRAD-KLOT-Demo.ipynb`: AWS Open Data access demo — **access only**: connect, open the tree, narrow with `group_filter`/`group`, select one scan, plot `DBZH`. Pinned to a fixed pre-2020 event (KLOT VCP-212, 2016-07-27 13:01 UTC) so it cannot age out of the live archive. Deliberately does *not* plot the polarimetric quartet — that is NB2's job. **Filename is fixed**: this file is linked from the [AWS Open Data Registry page for nexrad-arco](https://registry.opendata.aws/nexrad-arco/). Never rename, move, or delete it; rewrites in place are fine.
-- `notebooks/2.KLOT-LowSweeps.ipynb`: The `KLOT-lowsweeps` **virtual reference** archive — opens it directly (no glob-and-concatenate), explains why `sweep_0`/`sweep_1` are a split cut at the same 0.48° elevation, and plots the polarimetric panel for the same 2016 storm as NB1
+- `notebooks/1.NEXRAD-KLOT-Demo.ipynb`: AWS Open Data access demo — **access only**: connect, open the tree, narrow with `group_filter`/`group`, select one scan, plot `DBZH`. Pinned to a fixed pre-2020 event (KLOT VCP-212, 2016-07-27 13:01 UTC) so it cannot age out of the live dataset. Deliberately does *not* plot the polarimetric quartet — that is NB2's job. **Filename is fixed**: this file is linked from the [AWS Open Data Registry page for nexrad-arco](https://registry.opendata.aws/nexrad-arco/). Never rename, move, or delete it; rewrites in place are fine.
+- `notebooks/2.KLOT-LowSweeps.ipynb`: The `KLOT-lowsweeps` **virtual reference** dataset — opens it directly (no glob-and-concatenate), explains why `sweep_0`/`sweep_1` are a split cut at the same 0.48° elevation, and plots the polarimetric panel for the same 2016 storm as NB1
 - `notebooks/3.QVP-Workflow-Comparison.ipynb`: Intermediate — QVP reproduction, ARCO vs file-based performance comparison
 - `notebooks/4.QPE-Scaling-Benchmark.ipynb`: Advanced — Marshall–Palmer QPE accumulation, 1-day live + cluster-scaling templates (`notebooks/3.QPE-Snow-Storm.ipynb` is retired/build-excluded)
 - `docs/conf.py`: Sphinx configuration (myst_nb, sphinx_book_theme)
@@ -175,11 +192,11 @@ Recurring inline helpers, by notebook:
 - `plot_polarimetric_panel(scan)` — 2×2 Z/ZDR/RHOHV/PHIDP snapshot (NB2 only; NB1 plots `DBZH`
   alone so the two notebooks don't duplicate the same figure)
 - `concat_sweep(dtree, sweep)` — stitch one sweep across `VCP-*` nodes along `vcp_time`. No longer
-  executed anywhere: NB2 now reads the pre-stitched `KLOT-lowsweeps` virtual archive directly, and
+  executed anywhere: NB2 now reads the pre-stitched `KLOT-lowsweeps` virtual dataset directly, and
   the only surviving copy is the non-executed cluster template in NB4. **Design rule if you
   reintroduce it: slice the time window *before* concatenating, never after.** Stitching the whole
-  archive sorts ~1M scans onto one axis and gets slower every day the radar runs; that cost is
-  exactly what the virtual low-sweep archive exists to remove. Use `join="exact"` so a mismatched
+  dataset sorts ~1M scans onto one axis and gets slower every day the radar runs; that cost is
+  exactly what the virtual low-sweep dataset exists to remove. Use `join="exact"` so a mismatched
   azimuth/range grid raises instead of silently NaN-padding.
 - `compute_qvp`, `list_nexrad_files`, `download_nexrad` (NB3)
 - `rain_depth(z, a, b)` — Z–R depth; Marshall-Palmer rain a=200,b=1.6; Sekhon-Srivastava snow

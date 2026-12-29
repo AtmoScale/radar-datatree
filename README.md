@@ -15,35 +15,38 @@
 
 ---
 
-Reproducing a published radar figure used to mean downloading hours of NEXRAD Level II files, decoding them, and stitching sweeps by hand. With **radar-datatree**, it's one `xarray` call against the cloud archive.
+Reproducing a published radar figure used to mean downloading hours of NEXRAD Level II files, decoding them, and stitching sweeps by hand. With **radar-datatree**, it's one `xarray` call against the cloud dataset.
 
 > Reproduce **[Ryzhkov et al. (2016)](https://doi.org/10.1175/JTECH-D-15-0020.1) Fig. 4** on a laptop — **hours of file preparation become seconds of analysis**, reading a fraction of the bytes. [Notebook 3](https://atmoscale.github.io/radar-datatree/3.QVP-Workflow-Comparison.html) runs both workflows, asserts they agree, and measures the gap on your machine.
 
 <p>
   <a href="https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/1.NEXRAD-KLOT-Demo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Notebook 1 in Colab"></a>
   &nbsp;·&nbsp;
-  <a href="https://atmoscale.github.io/radar-datatree/quickstart.html"><strong>5-line quickstart →</strong></a>
+  <a href="https://atmoscale.github.io/radar-datatree/quickstart.html"><strong>Quickstart →</strong></a>
 </p>
 
 ## Choose your path
 
 | If you want to… | Start here |
 |---|---|
-| **Analyze your own event** | [Notebook 1 — KLOT demo](https://atmoscale.github.io/radar-datatree/1.NEXRAD-KLOT-Demo.html) opens the live archive in 5 lines and visualizes a polarimetric scan. The [quickstart](https://atmoscale.github.io/radar-datatree/quickstart.html) is the 30-second version. |
-| **Grab the low sweep** | [Notebook 2 — KLOT low sweeps](https://atmoscale.github.io/radar-datatree/2.KLOT-LowSweeps.html) gets `sweep_0` across every VCP two ways: glob-and-concatenate, or open the pre-stitched `KLOT-lowsweeps` virtual archive. |
-| **Reproduce paper results** | [Notebook 3 — QVP workflow comparison](https://atmoscale.github.io/radar-datatree/3.QVP-Workflow-Comparison.html) reproduces Ryzhkov et al. (2016). Then [Notebook 4 — QPE scaling](https://atmoscale.github.io/radar-datatree/4.QPE-Scaling-Benchmark.html) extends it to Marshall–Palmer rainfall accumulation. |
-| **Understand the data model** | [About](https://atmoscale.github.io/radar-datatree/about.html) covers the DataTree / Icechunk / Zarr stack and the parent platform. [Glossary](https://atmoscale.github.io/radar-datatree/glossary.html) defines every radar acronym in one place. |
+| **Plot your first scan** | The [quickstart](https://atmoscale.github.io/radar-datatree/quickstart.html) opens 15 years of data and plots a storm in five minutes. New to radar? Read [radar basics](https://atmoscale.github.io/radar-datatree/radar-basics.html). |
+| **Answer a question** | The [guides](https://atmoscale.github.io/radar-datatree/guides/index.html) are short recipes: find scans, follow a storm in time, save a piece of the data. |
+| **Understand the data model** | [How it works](https://atmoscale.github.io/radar-datatree/concepts/data-model.html), and a [reference](https://atmoscale.github.io/radar-datatree/reference/tree.html) of every group, variable and code. |
+| **Reproduce paper results** | [Notebook 3](https://atmoscale.github.io/radar-datatree/3.QVP-Workflow-Comparison.html) reproduces Ryzhkov et al. (2016), and [Notebook 4](https://atmoscale.github.io/radar-datatree/4.QPE-Scaling-Benchmark.html) computes rainfall. |
+| **Move from V1 to V2** | [What changed](https://atmoscale.github.io/radar-datatree/concepts/v1-to-v2.html). |
 
 ## Notebooks
 
 | Notebook | Description | Open |
 |---|---|---|
-| [**1. NEXRAD KLOT demo**](https://atmoscale.github.io/radar-datatree/1.NEXRAD-KLOT-Demo.html) | Open weather radar archives in 5 lines — AWS Open Data Registry entry point. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/1.NEXRAD-KLOT-Demo.ipynb) |
-| [**2. KLOT low sweeps**](https://atmoscale.github.io/radar-datatree/2.KLOT-LowSweeps.html) | Grab `sweep_0` across every VCP: glob-and-concatenate vs. the pre-stitched `KLOT-lowsweeps` virtual archive. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/2.KLOT-LowSweeps.ipynb) |
+| [**1. NEXRAD KLOT demo**](https://atmoscale.github.io/radar-datatree/1.NEXRAD-KLOT-Demo.html) | Open weather radar datasets in 5 lines — AWS Open Data Registry entry point. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/1.NEXRAD-KLOT-Demo.ipynb) |
+| [**2. KLOT low sweeps**](https://atmoscale.github.io/radar-datatree/2.KLOT-LowSweeps.html) | Grab `sweep_0` across every VCP: glob-and-concatenate vs. the pre-stitched `KLOT-lowsweeps` virtual dataset. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/2.KLOT-LowSweeps.ipynb) |
 | [**3. QVP workflow comparison**](https://atmoscale.github.io/radar-datatree/3.QVP-Workflow-Comparison.html) | **Paper reproduction.** Reproduce Ryzhkov et al. (2016); benchmark ARCO vs file-based access. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/3.QVP-Workflow-Comparison.ipynb) |
 | [**4. QPE scaling benchmark**](https://atmoscale.github.io/radar-datatree/4.QPE-Scaling-Benchmark.html) | Marshall–Palmer rainfall accumulation, 1 day live + 7d/30d/6mo cluster-recommended templates. | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtmoScale/radar-datatree/blob/main/notebooks/4.QPE-Scaling-Benchmark.ipynb) |
 
-**Available archives:** `nexrad-arco/KLOT` (Chicago) on AWS `us-east-1`, and `nexrad-arco/KVNX` (Vance AFB, OK, April–September 2011) on the Open Storage Network (OSN). The two buckets share a name but not a host: to open KVNX, pass `endpoint_url="https://umn1.osn.mghpcc.org"` and `force_path_style=True` to `icechunk.s3_storage`, as Notebooks 3 and 4 do.
+The notebooks read the V1 datasets.
+
+**Available datasets:** the V2 dataset `nexrad-arco/v2/materialized/KLOT` (Chicago, from October 2011) and the V1 dataset `nexrad-arco/KLOT` (Chicago, live) on AWS `us-east-1`, and `nexrad-arco/KVNX` (Vance AFB, OK, April–September 2011) on the Open Storage Network (OSN). The two buckets share a name but not a host: to open KVNX, pass `endpoint_url="https://umn1.osn.mghpcc.org"` and `force_path_style=True` to `icechunk.s3_storage`, as Notebooks 3 and 4 do.
 
 ## Reproducing the paper
 

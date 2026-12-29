@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "radar-datatree"
 version = "0.2.0"
-description = "Stream petabyte-scale NEXRAD radar archives from the cloud — the open-source on-ramp to the AtmoScale platform."
+description = "Stream petabyte-scale NEXRAD radar datasets from the cloud — the open-source on-ramp to the AtmoScale platform."
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "Apache-2.0"}
@@ -28,11 +28,11 @@ dependencies = [
     "xradar>=0.12.0",
     "zarr>=3.1.2",
     # Rust-backed xarray DataTree backend (engine="rustytree")
-    "rustytree-xarray>=0.6.0",
+    "rustytree-xarray>=0.9.0",
     # Pin the minor: rustytree passes the session to Rust as serialized bytes, and
     # that format changes between icechunk minors ("wrong msgpack marker").
     # Raise together with rustytree-xarray, never alone.
-    "icechunk>=2.4.1,<2.5",
+    "icechunk>=2.5.0,<2.6",
     "fsspec",
     "s3fs>=2025.5.1",
     "dask",
@@ -48,6 +48,8 @@ dependencies = [
     "pyproj>=3.6.0",
     "jupyter>=1.1.1",
     "boto3>=1.41.5",
+    # Writes the NetCDF file in docs/guides/save-a-subset.md
+    "h5netcdf>=1.6",
 ]
 
 [project.optional-dependencies]
