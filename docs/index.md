@@ -191,6 +191,7 @@ Docs home <self>
 installation
 quickstart
 radar-basics
+troubleshooting
 ```
 
 ```{toctree}

@@ -72,6 +72,7 @@ html_theme_options = {
         "notebook_interface": "jupyterlab",
     },
     "use_repository_button": True,
+    "use_issues_button": True,
     "use_download_button": True,
     "show_toc_level": 2,
     # The sidebar already has a search box; without this the header has one too.
@@ -79,13 +80,16 @@ html_theme_options = {
     "logo": {
         "image_light": "_static/logo.png",
         "image_dark": "_static/logo-dark.png",
-        "alt_text": "radar-datatree",
+        "alt_text": "",
+        "text": "Radar <span>DataTree</span>",
     },
     "pygments_light_style": "tango",
     "pygments_dark_style": "monokai",
     "extra_footer": (
         'Radar DataTree is built by <a href="https://atmoscale.ai">AtmoScale</a>. '
-        "Apache 2.0 licensed."
+        "Apache 2.0 licensed. Something does not work? "
+        '<a href="https://github.com/AtmoScale/radar-datatree/issues">'
+        "Open an issue on GitHub</a>."
     ),
 }
 

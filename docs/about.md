@@ -4,7 +4,8 @@ Radar DataTree is an open-source project by [AtmoScale](https://atmoscale.ai), u
 
 ## Get help
 
-- A question, or something that does not work: [open an issue](https://github.com/AtmoScale/radar-datatree/issues). Say which radar and which time you were reading.
+- Something does not work: {doc}`troubleshooting` has the common errors.
+- A question, or a problem that is not there: [open an issue](troubleshooting.md#open-an-issue) on GitHub.
 - To help with these pages: [how to contribute](https://github.com/AtmoScale/radar-datatree/blob/main/CONTRIBUTING.md).
 
 (citation)=

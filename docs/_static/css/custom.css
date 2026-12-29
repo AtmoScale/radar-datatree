@@ -372,10 +372,37 @@ html[data-theme="dark"] .bd-content a:not(.sd-card):not(.btn):not(.headerlink) {
  * 8. Layout
  * ============================================================ */
 
+/* The logo with its name beside it */
+.bd-sidebar-primary .navbar-brand.logo {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  height: auto;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+}
+
 img.logo__image {
-  max-height: 80px;
+  flex: none;
+  height: 52px;
+  max-height: 52px;
   width: auto;
-  margin: 0 auto;
+}
+
+.navbar-brand.logo .logo__title {
+  color: var(--rdt-navy-900);
+  font-family: var(--rdt-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  text-align: left;
+}
+
+.navbar-brand.logo .logo__title span {
+  color: var(--rdt-teal-700);
 }
 
 .bd-sidebar-primary {
@@ -426,7 +453,38 @@ img.logo__image {
  * 9. AtmoScale brand: bar at the top, closing band of the home page
  * ============================================================ */
 
+/* The bar stays in view, so everything else that sticks to the top starts below it */
+:root {
+  --rdt-bar: 3.25rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--rdt-bar) + 3.5rem);
+}
+
+.bd-sidebar-primary,
+#pst-primary-sidebar.bd-sidebar-primary,
+.bd-sidebar-secondary {
+  max-height: calc(100vh - var(--rdt-bar));
+  top: var(--rdt-bar);
+}
+
+.bd-header-article {
+  top: var(--rdt-bar);
+}
+
+dialog .bd-sidebar-primary,
+dialog.bd-sidebar-primary {
+  max-height: 100dvh;
+  top: 0;
+}
+
 .rdt-brandbar {
+  box-sizing: border-box;
+  height: var(--rdt-bar);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
   align-items: center;
   background: #0B0D17;
   display: flex;

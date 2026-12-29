@@ -69,11 +69,4 @@ jupyter lab notebooks/
 
 ## If something fails
 
-`wrong msgpack marker` or `array had incorrect length`
-: `icechunk` and `rustytree-xarray` do not match. Install both again with the versions above.
-
-`unrecognized engine 'rustytree'`
-: `rustytree-xarray` is not in the Python that is running. In a notebook, check that the kernel is the environment where you installed it.
-
-The connection hangs or is refused
-: Your network may block Amazon S3. The data is at `nexrad-arco.s3.amazonaws.com`, port 443.
+{doc}`troubleshooting` has the common errors and what to do. If yours is not there, [open an issue on GitHub](troubleshooting.md#open-an-issue).
