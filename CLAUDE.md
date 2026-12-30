@@ -134,8 +134,8 @@ All dependencies are now plain PyPI version ranges in `pyproject.toml` — the e
 `xarray` fork and pinned `icechunk` commit are gone. Notable constraints:
 
 - **numpy**: capped at `<2.6` deliberately; do not lift without re-running every notebook.
-- **rustytree-xarray** `>=0.9.0`: the Rust DataTree backend the notebooks open with.
-- **icechunk** `>=2.5.0,<2.6`: must match the icechunk minor rustytree-xarray is built against —
+- **rustytree-xarray** `>=0.10.0`: the Rust DataTree backend the notebooks open with.
+- **icechunk** `>=2.5.0,<2.6`: must be in the range that rustytree-xarray supports (0.10: 2.5 and 2.6) —
   a mismatch fails at runtime with `wrong msgpack marker` or `array had incorrect length`. Bump the
   two together, **and** in the Colab bootstrap `%pip install` cell of NB1–NB4 (Colab ignores
   `pyproject.toml`, so an unpinned `icechunk` there pulls the newest minor).

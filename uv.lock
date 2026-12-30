@@ -3916,7 +3916,7 @@ requires-dist = [
     { name = "numpy", specifier = "<2.6" },
     { name = "pandas" },
     { name = "pyproj", specifier = ">=3.6.0" },
-    { name = "rustytree-xarray", specifier = ">=0.9.0" },
+    { name = "rustytree-xarray", specifier = ">=0.10.0" },
     { name = "s3fs", specifier = ">=2025.5.1" },
     { name = "xarray", specifier = ">=2026.12.0" },
     { name = "xradar", specifier = ">=0.12.0" },
@@ -4144,23 +4144,23 @@ wheels = [
 
 [[package]]
 name = "rustytree-xarray"
-version = "0.9.0"
+version = "0.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "xarray" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/43/d7/355023f6a8aaa78a027d543c237e56bd0736723dc7e622e3644d063fabc5/rustytree_xarray-0.9.0.tar.gz", hash = "sha256:e1c34577b43de6da4912b1803974ca4371b927f05b5e429f8a15a779ab5768f0", size = 2029866, upload-time = "2026-12-28T21:11:51.667Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/7c/d69cc4b67da782e00c428e3d3f2dc0f412e021caedf8b53a95e954fae967/rustytree_xarray-0.10.0.tar.gz", hash = "sha256:e58646814ee49f54d8ff6daa43a498b70cc63b3f0cc1eb1ec095fe4d200c50e5", size = 3253670, upload-time = "2026-12-30T00:34:06.429Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/36/a7ce8b8631e169481a92357757b03f4867cf590def6085b6e3b4bc480334/rustytree_xarray-0.9.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:34ac547b916cd74e79c922f0f9b567f23909851eab090de47af7d852c67d58ba", size = 11300813, upload-time = "2026-12-28T21:11:31.255Z" },
-    { url = "https://files.pythonhosted.org/packages/8c/34/372964d05e4f06ae985a58d7d8b866b02f9fee029fa0f547e097e4733e9d/rustytree_xarray-0.9.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:eccc7ddd1595d3f701bc4a98e934d8c7ca6a7b35c39cc600ba646e8f6cd70ce5", size = 12414988, upload-time = "2026-12-28T21:11:33.543Z" },
-    { url = "https://files.pythonhosted.org/packages/51/81/b0525be88d88d1e84bac6593a6fdd9b5eef5718d3287cc0e9d3428522713/rustytree_xarray-0.9.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:24220c849fe10b1995cea07e3e4c34d02e28f40207086d047d423f9d52061973", size = 13062607, upload-time = "2026-12-28T21:11:35.97Z" },
-    { url = "https://files.pythonhosted.org/packages/84/68/a0fb5d76b23590ed71a4315c41445bf6112c23d2024dc183a0a30b593a85/rustytree_xarray-0.9.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:0e54feb4907b3fbaed300c8389993d78e3df5065f17e9e0b98b86fdfaa63c603", size = 11300880, upload-time = "2026-12-28T21:11:38.252Z" },
-    { url = "https://files.pythonhosted.org/packages/e7/39/be7db4e2aa682d8aa15c6949b9e9174cad217257e9d8c9749ff2e7571daf/rustytree_xarray-0.9.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4c61c1ca65c81f4f12d7f30d2af9a42c0b60cb088c96bcdedc317c190951bf39", size = 12413457, upload-time = "2026-12-28T21:11:40.398Z" },
-    { url = "https://files.pythonhosted.org/packages/f4/6b/eac9492b154def9c7070f0a213659313bfc76eff4c2c02bbd292084c357f/rustytree_xarray-0.9.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9f9cb6d131903b5c3c4bd232ebc66a5b692f739b5e74b6eb45d338289d2e868e", size = 13062473, upload-time = "2026-12-28T21:11:42.651Z" },
-    { url = "https://files.pythonhosted.org/packages/49/6d/d81fb001c61329907cd577c076ca8863f4f4abd531d398639b752148d5b8/rustytree_xarray-0.9.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:5499851c41a3edc57200fa3abd7c3f4e9a831ede9cdb0c5c529b153e43951037", size = 11299953, upload-time = "2026-12-28T21:11:44.981Z" },
-    { url = "https://files.pythonhosted.org/packages/15/14/7bb9656c37d6b74875f60a29e0e02b6b072a1c23c10644be9b0eaf82c116/rustytree_xarray-0.9.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:c0a3d9bafc20fb57ea4fe718b0553ff1bff8d14deae8324e1feaed4eb7ea0c1c", size = 12412726, upload-time = "2026-12-28T21:11:47.229Z" },
-    { url = "https://files.pythonhosted.org/packages/e5/74/0f9ea69ab5a7cd26ef550ff33ae28255dd03c337252e0c5ceaabb4387497/rustytree_xarray-0.9.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8721a1e5ed590441483eb11890becd9d8d0fe848463e50870c5b8cffddfd145c", size = 13062271, upload-time = "2026-12-28T21:11:49.558Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/c1/1be66e9fc2c894b8fff84506d150e3d7ed86ffbcb1c77bf26a3fe5427da5/rustytree_xarray-0.10.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:45e56ff2fb05dc911ee8fcd7ca25f74d9526a1c9bb7cc13f7127b23833be890e", size = 11904316, upload-time = "2026-12-30T00:33:45.005Z" },
+    { url = "https://files.pythonhosted.org/packages/59/c5/7e1af60dc1f96c04d817803e54a5ba5d297270de2090a7279056bc787137/rustytree_xarray-0.10.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:66147ec673a887745d3c1443e3eb692b65a74eb3307bb6ddf922acc6947055de", size = 13044072, upload-time = "2026-12-30T00:33:47.297Z" },
+    { url = "https://files.pythonhosted.org/packages/68/52/201f820856e28a485522adc34578b859fba164e2246b3930458747f5235e/rustytree_xarray-0.10.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:2ebf42f8b5b04a221fc1e9491581a01de5129f690068caea3bc920288087645e", size = 13676197, upload-time = "2026-12-30T00:33:49.704Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/d3/6e490137c72c65eb04226e29aae76ca1747507a484d22b3399a348c41500/rustytree_xarray-0.10.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:99125ccae15fc12c986dc0697e1534dd741b855a62dcc9b1414ef1dedd243eaa", size = 11904600, upload-time = "2026-12-30T00:33:52.505Z" },
+    { url = "https://files.pythonhosted.org/packages/58/d1/6d88641e7bf67e56f22e2776ec3ad83f799479c23025c1b24e8c5a4b2136/rustytree_xarray-0.10.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f4a85c9b6914b207b822d6acc507237386db1d305769f9b9b6b2f65b6e568553", size = 13044710, upload-time = "2026-12-30T00:33:54.588Z" },
+    { url = "https://files.pythonhosted.org/packages/da/ec/8bcaa9d298de7a7f65a582b6bc37f4e691e844e53047928e0c013c90ec6d/rustytree_xarray-0.10.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:88ef50e5a20444b7d50dcaefbe318183e8fb411363c28089df4b68ddce5a4e32", size = 13676017, upload-time = "2026-12-30T00:33:57.482Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/de/e9377d9041256bb0410a02aac09a2d6524ffd91a9c5ec8f4622ac101334b/rustytree_xarray-0.10.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:e4f871b19e8f8ae2c007c1b4e81779ce2e25b1d40f0bbf22c06df4cc921eb403", size = 11904224, upload-time = "2026-12-30T00:33:59.53Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/20/6834f401debdaee42cc88ad07ff65ad6b01a1fba8a3beafdaf11b1f8a348/rustytree_xarray-0.10.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b58a094e351843ec90896f4b7bd00cc0ec503c39191cd7ab9462739004082307", size = 13044071, upload-time = "2026-12-30T00:34:01.91Z" },
+    { url = "https://files.pythonhosted.org/packages/25/61/9dc09bada85085d7c1c4ce0953e1002b8140e0786761c229ccfbd1fb6a80/rustytree_xarray-0.10.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:cf7f7670e3acd7559784fbfeef1d66ee474d6585ad862ec68c43a405f2d2ab57", size = 13676261, upload-time = "2026-12-30T00:34:04.322Z" },
 ]
 
 [[package]]

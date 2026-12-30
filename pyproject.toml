@@ -28,10 +28,10 @@ dependencies = [
     "xradar>=0.12.0",
     "zarr>=3.1.2",
     # Rust-backed xarray DataTree backend (engine="rustytree")
-    "rustytree-xarray>=0.9.0",
+    "rustytree-xarray>=0.10.0",
     # Pin the minor: rustytree passes the session to Rust as serialized bytes, and
     # that format changes between icechunk minors ("wrong msgpack marker").
-    # Raise together with rustytree-xarray, never alone.
+    # rustytree 0.10 supports icechunk 2.5 and 2.6. Raise only within the range it supports.
     "icechunk>=2.5.0,<2.6",
     "fsspec",
     "s3fs>=2025.5.1",

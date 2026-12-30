@@ -6,14 +6,14 @@ You need **Python 3.12 or later** and an internet connection. You do not need an
 
 ````{tab-item} pip
 ```bash
-pip install "icechunk>=2.5,<2.6" "rustytree-xarray>=0.9" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" matplotlib cmweather
+pip install "icechunk>=2.5,<2.6" "rustytree-xarray>=0.10" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" matplotlib cmweather
 ```
 ````
 
 ````{tab-item} uv
 ```bash
 uv init my-radar-project && cd my-radar-project
-uv add "icechunk>=2.5,<2.6" "rustytree-xarray>=0.9" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" matplotlib cmweather
+uv add "icechunk>=2.5,<2.6" "rustytree-xarray>=0.10" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" matplotlib cmweather
 ```
 ````
 
@@ -21,7 +21,7 @@ uv add "icechunk>=2.5,<2.6" "rustytree-xarray>=0.9" "xarray>=2026.12" "zarr>=3.2
 Run this in the first cell of a new notebook:
 
 ```python
-%pip install -q "icechunk>=2.5,<2.6" "rustytree-xarray>=0.9" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" cmweather
+%pip install -q "icechunk>=2.5,<2.6" "rustytree-xarray>=0.10" "xarray>=2026.12" "zarr>=3.2.1" "xradar>=0.12" cmweather
 ```
 ````
 

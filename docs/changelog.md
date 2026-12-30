@@ -45,7 +45,7 @@ that moved — rather than every internal edit.
 
 - The Quickstart now reads the V2 dataset and ends in a plot. The tutorials still read V1. All
   addresses of existing pages are the same.
-- The site now needs **icechunk 2.5 and rustytree-xarray 0.9**, also in the Colab cell of Notebooks
+- The site now needs **icechunk 2.5 and rustytree-xarray 0.10**, also in the Colab cell of Notebooks
   1–4. Re-sync a local environment with `uv sync`.
 - The homepage hero now leads with what the project does — *"Query decades of weather radar
   straight from object storage"* — instead of announcing the accompanying manuscript. The paper

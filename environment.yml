@@ -33,6 +33,6 @@ dependencies:
   - pip
   - pip:
       - icechunk>=2.5.0,<2.6
-      - rustytree-xarray>=0.9.0
+      - rustytree-xarray>=0.10.0
       - sphinx-design>=0.8.0
       - sphinx-copybutton>=0.5.1

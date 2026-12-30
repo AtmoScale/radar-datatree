@@ -35,7 +35,7 @@ radar.attrs.get("radar_datatree_version", "1")
 | `avset_enabled` attribute | the variable `avset_terminated`, one value per volume |
 | `channel_config`, `super_resolution` attributes | variables, one value per scan |
 
-You also need newer packages: `icechunk` 2.5 and `rustytree-xarray` 0.9. They read V1 too.
+You also need newer packages: `icechunk` 2.5 and `rustytree-xarray` 0.10. They read V1 too.
 
 ## Why the facts moved
 
