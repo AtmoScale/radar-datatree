@@ -117,9 +117,7 @@ the archive costs almost nothing. Notebook 2 shows `session.chunk_type(...)` rep
 
 Be precise about what that proves. `KLOT-lowsweeps` references the **already-converted ARCO
 chunks**, so it avoids a *second* duplication, not the first — the conversion it points into has
-already written a full copy of the payload. References that point straight at the raw Level II
-objects, skipping conversion altogether, are the stronger claim; they require a NEXRAD codec at
-read time and are not demonstrated on this site yet.
+already written a full copy of the payload.
 
 **Bytes transferred** — what a bounded query actually pulls over the network, and usually the only
 one a user feels. In Notebook 3's benchmark the file-based path moves ~810 MiB compressed — about
