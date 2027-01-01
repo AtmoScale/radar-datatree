@@ -67,7 +67,7 @@ A sum of flags. 0 means nothing to report. A volume that AVSET ended early is st
 | 256 | `corrupt` | part of the file cannot be read | what is left |
 | 512 | `unreadable` | nothing can be read | no, the volume is empty |
 | 1024 | `elevation_off` | a sweep was over 0.15° from its planned angle | yes, at another angle |
-| 2048 | `kind_inferred` | the file did not mark its SAILS scans; they were recognized by their angle | yes |
+| 2048 | `kind_inferred` | the file did not mark its SAILS scans; the label was added | yes |
 | 4096 | `unknown_vcp` | the pattern cannot be read | check it |
 | 8192 | `duplicate` | two files of the same volume | yes |
 | 16384 | `over_limit` | more extra scans than there are places for | no, the volume is empty |
