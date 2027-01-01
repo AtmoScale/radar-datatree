@@ -49,9 +49,8 @@ that moved — rather than every internal edit.
 - **Corrected an overstated virtualization claim.** Notebook 2 said *"No bytes were copied to build
   it"* of `KLOT-lowsweeps`, and the glossary said it *"re-indexes the archive rather than copying
   it"*. Both are literally true and both invited the wrong conclusion: that repo references the
-  **already-converted ARCO chunks**, so it avoids a *second* duplication, not the first. References
-  that point straight at raw Level II — the stronger claim — need a NEXRAD codec at read time and
-  are not demonstrated here yet ([#57](https://github.com/AtmoScale/radar-datatree/pull/57)).
+  **already-converted ARCO chunks**, so it avoids a *second* duplication, not the first
+  ([#57](https://github.com/AtmoScale/radar-datatree/pull/57)).
 
 ## 2026-07-21
 
