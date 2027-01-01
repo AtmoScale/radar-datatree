@@ -41,7 +41,7 @@ $$\text{value} = \text{integer} \times \text{scale\_factor} + \text{add\_offset}
 
 This keeps the dataset small, and nothing is rounded. It also keeps the two reasons for an empty gate apart: integer 0 is *below threshold* and 1 is *range folded*. Because the files declare both, xarray warns about "multiple fill values". The warning is harmless.
 
-Rays are never averaged or interpolated. Each one goes to the nearest place of a regular grid of azimuths, and its measured angle is kept in `ray_azimuth_angle`.
+Rays are never averaged or interpolated. The measured angle of each one is in `ray_azimuth_angle`.
 
 ## Views do not copy
 
